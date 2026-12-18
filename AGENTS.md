@@ -20,6 +20,7 @@ Web de **Talleres EMAR El Campello** (TALLERES EMAR EL CAMPELLO, S.L.U.), taller
 | `_includes/head.html` | `<head>` común a portada y páginas interiores |
 | `_includes/nav.html` | Menú y selector de idioma |
 | `_includes/footer.html` | Pie con enlaces legales, botón de WhatsApp y banner de cookies |
+| `_includes/contact-info.html` | Datos de contacto y mapa de la portada (etiquetas en `sitetext.<idioma>.contact.info`) |
 | `_includes/cookie-banner.html` | Consentimiento de cookies; bloquea Google Maps hasta aceptar |
 | `_data/sitetext.yml` | Textos de la portada en los 5 idiomas |
 | `_data/navigation.yml` | Menú en los 5 idiomas |
@@ -28,7 +29,7 @@ Web de **Talleres EMAR El Campello** (TALLERES EMAR EL CAMPELLO, S.L.U.), taller
 | `assets/css/custom.css` | Estilos propios encima de la plantilla |
 | `test/` | Tests (minitest + nokogiri) sobre la web construida |
 
-Las páginas `index.md`, `en.md`, `de.md`, `fr.md` y `ca.md` solo eligen idioma (`locale`) y usan el layout `home`.
+Las páginas `en.md`, `de.md`, `fr.md` y `ca.md` solo eligen idioma (`locale`) y usan el layout `home`. `index.md` (castellano) además muestra una sugerencia de idioma no bloqueante según el idioma del navegador. No uses `alert`, `confirm` ni `prompt`.
 
 ## Comandos
 

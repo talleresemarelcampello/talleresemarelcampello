@@ -1,0 +1,31 @@
+{%- comment -%}
+  Datos de contacto y mapa de la sección «Contacto» de la portada.
+  Teléfonos y dirección salen de _data/legal.yml; las etiquetas, de
+  sitetext.<idioma>.contact.info. El mapa usa data-consent-src: solo se
+  carga si el visitante acepta las cookies (ver cookie-banner.html).
+  Uso: {% include contact-info.html info=sitetext.contact.info %}
+{%- endcomment -%}
+{%- assign e = site.data.legal.empresa -%}
+{%- assign info = include.info -%}
+{%- assign map_query = e.domicilio | url_encode -%}
+<div class="contact-info-inline">
+  <p class="contact-line">
+    <span class="contact-label">{{ info.address_label }}:</span>
+    <span class="contact-value">{{ info.address }}</span>
+  </p>
+  <p class="contact-line">
+    <span class="contact-label">{{ info.hours_label }}:</span>
+    <span class="contact-value">{{ info.hours }}</span>
+  </p>
+  <p class="contact-line">
+    <span class="contact-label">{{ info.phone_label }}:</span>
+    <a href="tel:{{ e.telefono_enlace }}" class="contact-value contact-link">{{ e.telefono }}</a>
+  </p>
+  <p class="contact-line">
+    <span class="contact-label">{{ info.whatsapp_label }}:</span>
+    <a href="{{ e.whatsapp_enlace }}" class="contact-value contact-link whatsapp" target="_blank" rel="noopener">{{ e.whatsapp }}</a>
+  </p>
+</div>
+<div class="contact-map">
+  <iframe data-consent-src="https://www.google.com/maps?q={{ map_query }}&amp;output=embed" title="{{ e.nombre_comercial }} - Google Maps" width="100%" height="300" style="border:0; border-radius: 8px; margin-top: 20px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>

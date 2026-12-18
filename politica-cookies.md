@@ -27,7 +27,7 @@ Las cookies son pequeños archivos que una web guarda en tu navegador para recor
   </thead>
   <tbody>
     <tr><td><code>cookieConsent</code></td><td>Propia</td><td>Técnica: recuerda si has aceptado o rechazado las cookies.</td><td>1 año</td><td>No</td></tr>
-    <tr><td><code>lang_asked</code>, <code>lang_preference</code></td><td>Propia</td><td>Preferencias: recuerdan el idioma que has elegido para no volver a preguntártelo.</td><td>30 días</td><td>No (las usamos solo cuando eliges idioma)</td></tr>
+    <tr><td><code>lang_preference</code></td><td>Propia</td><td>Preferencias: recuerda el idioma que has elegido en la sugerencia de idioma para no volver a mostrártela.</td><td>30 días</td><td>No (solo se crea cuando eliges idioma)</td></tr>
     <tr><td>Cookies de Google Maps (por ejemplo, <code>NID</code>)</td><td>Google LLC (tercero)</td><td>Mostrar el mapa con la ubicación del taller.</td><td>Según Google (hasta 6 meses)</td><td>Sí: el mapa solo se carga si aceptas las cookies</td></tr>
   </tbody>
 </table>

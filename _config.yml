@@ -17,10 +17,10 @@ remote_theme: raviriley/agency-jekyll-theme
 url    : "https://talleresemarelcampello.es" # dominio público (ver CNAME); se usa en las URLs canónicas y el sitemap
 baseurl: "" # the subpath of your site, e.g. /blog
 
-title      : Talleres EmarElCampello
+title      : Talleres EMAR El Campello
 email      : talleresemarelcampello@gmail.com #this is also the email contact forms will go to
 description: "Taller mecánico en El Campello desde 1982. Especialistas en mecánica general, electricidad, inyección, climatización y Pre-ITV. Servicio rápido y profesional. ☎ 965 630 331"
-author     : Talleres EmarElCampello
+author     : Talleres EMAR El Campello
 favicon    : "favicon.ico" # path to favicon
 custom_css : "assets/css/custom.css" # Custom CSS for better readability
 # logo:     #optional, defaults to site title
@@ -35,9 +35,6 @@ default_lang: "es"
 
 analytics:
   google: #Google Analytics tracking code here
-
-collections:
-  portfolio:
 
 markdown: kramdown
 

@@ -59,7 +59,7 @@ en: &DEFAULT_EN
       - title: "General Mechanics"
         text: "Comprehensive Repair"
         img: assets/img/portfolio/01-thumbnail.jpg
-        alt: "Mechanic working on motor repair - Talleres EmarElCampello"
+        alt: "Mechanic working on motor repair - Talleres EMAR El Campello"
         
       - title: "Automotive Electrical"
         text: "Computer Diagnosis"
@@ -74,7 +74,7 @@ en: &DEFAULT_EN
       - title: "Air Conditioning"
         text: "Automotive A/C System"
         img: assets/img/portfolio/04-thumbnail.jpg
-        alt: "Automotive air conditioning service - Talleres EmarElCampello"
+        alt: "Automotive air conditioning service - Talleres EMAR El Campello"
         
       - title: "Tires"
         text: "Mounting and Balancing"
@@ -91,7 +91,7 @@ en: &DEFAULT_EN
       title: "General Mechanics"
       text: "Comprehensive repair and maintenance"
       img: assets/img/portfolio/01-full.jpg
-      alt: "Mechanic working on motor repair - Talleres EmarElCampello"
+      alt: "Mechanic working on motor repair - Talleres EMAR El Campello"
       content: |
         <p>Complete <strong>general mechanics</strong> service for all types of vehicles.</p>
         <ul class="list-inline">
@@ -133,7 +133,7 @@ en: &DEFAULT_EN
       title: "Air Conditioning"
       text: "Repair and maintenance of air conditioning system"
       img: assets/img/portfolio/04-full.jpg
-      alt: "Automotive air conditioning service - Talleres EmarElCampello"
+      alt: "Automotive air conditioning service - Talleres EMAR El Campello"
       content: |
         <p>Complete <strong>automotive air conditioning</strong> and vehicle air conditioning systems service.</p>
         <ul class="list-inline">
@@ -174,32 +174,18 @@ en: &DEFAULT_EN
   about:
     title: "About Us"
     text: "Your trusted workshop since 1982"
-    body: "<strong>Talleres EmarElCampello</strong> was founded in <strong>1982</strong> as a family workshop that has dedicated more than 40 years to the care and maintenance of vehicles in El Campello and surroundings.<br><br>For us, <strong>the most important thing is our customers</strong>. We always seek the best for them and their vehicles, both in <strong>quality and price</strong>. Our philosophy is based on offering personalized, honest, and professional service, because we understand that each customer and each vehicle has unique needs.<br><br><strong>We work with the most recognized brands and official spare parts</strong>, always offering the best quality-price ratio. As an <strong>authorized AD Parts workshop</strong>, we guarantee quality and professionalism in every service we perform."
+    body: "<strong>Talleres EMAR El Campello</strong> was founded in <strong>1982</strong> as a family workshop that has dedicated more than 40 years to the care and maintenance of vehicles in El Campello and surroundings.<br><br>For us, <strong>the most important thing is our customers</strong>. We always seek the best for them and their vehicles, both in <strong>quality and price</strong>. Our philosophy is based on offering personalized, honest, and professional service, because we understand that each customer and each vehicle has unique needs.<br><br><strong>We work with the most recognized brands and official spare parts</strong>, always offering the best quality-price ratio. As an <strong>authorized AD Parts workshop</strong>, we guarantee quality and professionalism in every service we perform."
     section: about
 
   contact:
     title: "Contact Us"
-    text: '<div class="contact-info-inline">
-      <p class="contact-line">
-        <span class="contact-label">Address:</span> 
-        <span class="contact-value">San Ramón 32, El Campello (Alicante)</span>
-      </p>
-      <p class="contact-line">
-        <span class="contact-label">Hours:</span> 
-        <span class="contact-value">Mon-Fri: 8:00-14:00, 16:00-20:00</span>
-      </p>
-      <p class="contact-line">
-        <span class="contact-label">Phone:</span> 
-        <a href="tel:+34965630331" class="contact-value contact-link">965 630 331</a>
-      </p>
-      <p class="contact-line">
-        <span class="contact-label">WhatsApp:</span> 
-        <a href="https://wa.me/34667640479" class="contact-value contact-link whatsapp" target="_blank">667 640 479</a>
-      </p>
-    </div>
-    <div class="contact-map">
-      <iframe data-consent-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3131.8473!2d-0.3952!3d38.4382!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6236a70b6e4a6b%3A0x8c5e5a5a5a5a5a5a!2sSan%20Ramon%2032%2C%2003560%20el%20Campello%2C%20Alicante!5e0!3m2!1sen!2ses!4v1642345678901!5m2!1sen!2ses" width="100%" height="300" style="border:0; border-radius: 8px; margin-top: 20px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>'
+    info:
+      address_label: "Address"
+      address: "San Ramón 32, El Campello (Alicante)"
+      hours_label: "Hours"
+      hours: "Mon-Fri: 8:00-14:00, 16:00-20:00"
+      phone_label: "Phone"
+      whatsapp_label: "WhatsApp"
     section: contact
     name: "Name*"
     name-validation: "Please enter your name."
@@ -209,7 +195,7 @@ en: &DEFAULT_EN
     phone-validation: "Please enter your phone number."
     message: "Describe your vehicle's problem*"
     message-validation: "Please describe the problem or service you need."
-    subject: "Web inquiry - Talleres EmarElCampello"
+    subject: "Web inquiry - Talleres EMAR El Campello"
     submit: "Send Inquiry"
 
   footer:
@@ -274,7 +260,7 @@ es: &DEFAULT_ES
         text: "Reparación Integral"
         # modal descriptions will be in modals section below
         img: assets/img/portfolio/01-thumbnail.jpg
-        alt: "Mecánico trabajando en reparación de motor - Talleres EmarElCampello"
+        alt: "Mecánico trabajando en reparación de motor - Talleres EMAR El Campello"
         
       - title: "Electricidad"
         text: "Diagnosis Computerizada"
@@ -289,7 +275,7 @@ es: &DEFAULT_ES
       - title: "Climatización"
         text: "Sistema de A/C Automotriz"
         img: assets/img/portfolio/04-thumbnail.jpg
-        alt: "Servicio de climatización automotriz - Talleres EmarElCampello"
+        alt: "Servicio de climatización automotriz - Talleres EMAR El Campello"
         
       - title: "Neumáticos"
         text: "Montaje y Equilibrado"
@@ -306,7 +292,7 @@ es: &DEFAULT_ES
       title: "Mecánica General"
       text: "Reparación y mantenimiento integral"
       img: assets/img/portfolio/01-full.jpg
-      alt: "Mecánico trabajando en reparación de motor - Talleres EmarElCampello"
+      alt: "Mecánico trabajando en reparación de motor - Talleres EMAR El Campello"
       content: |
         <p>Servicio completo de <strong>mecánica general</strong> para todo tipo de vehículos.</p>
         <ul class="list-inline">
@@ -348,7 +334,7 @@ es: &DEFAULT_ES
       title: "Climatización"
       text: "Reparación y mantenimiento del sistema de climatización"
       img: assets/img/portfolio/04-full.jpg
-      alt: "Servicio de climatización automotriz - Talleres EmarElCampello"
+      alt: "Servicio de climatización automotriz - Talleres EMAR El Campello"
       content: |
         <p>Servicio completo de <strong>climatización automotriz</strong> y sistemas de aire acondicionado vehicular.</p>
         <ul class="list-inline">
@@ -389,32 +375,18 @@ es: &DEFAULT_ES
   about:
     title: "Acerca de Nosotros"
     text: "Tu taller de confianza desde 1982"
-    body: "<strong>Talleres EmarElCampello</strong> se fundó en <strong>1982</strong> como un taller familiar que ha dedicado más de 40 años al cuidado y mantenimiento de vehículos en El Campello y alrededores.<br><br>Para nosotros, <strong>lo más importante son nuestros clientes</strong>. Siempre buscamos lo mejor para ellos y sus vehículos, tanto en <strong>calidad como en precio</strong>. Nuestra filosofía se basa en ofrecer un servicio personalizado, honesto y profesional, porque entendemos que cada cliente y cada vehículo tiene necesidades únicas.<br><br><strong>Trabajamos con las marcas más reconocidas y recambios oficiales</strong>, siempre ofreciendo la mejor relación calidad‑precio. Como <strong>taller autorizado de AD Parts</strong>, garantizamos la calidad y profesionalidad en cada servicio que realizamos."
+    body: "<strong>Talleres EMAR El Campello</strong> se fundó en <strong>1982</strong> como un taller familiar que ha dedicado más de 40 años al cuidado y mantenimiento de vehículos en El Campello y alrededores.<br><br>Para nosotros, <strong>lo más importante son nuestros clientes</strong>. Siempre buscamos lo mejor para ellos y sus vehículos, tanto en <strong>calidad como en precio</strong>. Nuestra filosofía se basa en ofrecer un servicio personalizado, honesto y profesional, porque entendemos que cada cliente y cada vehículo tiene necesidades únicas.<br><br><strong>Trabajamos con las marcas más reconocidas y recambios oficiales</strong>, siempre ofreciendo la mejor relación calidad‑precio. Como <strong>taller autorizado de AD Parts</strong>, garantizamos la calidad y profesionalidad en cada servicio que realizamos."
     section: nosotros
 
   contact:
     title: "Contacta con Nosotros"
-    text: '<div class="contact-info-inline">
-      <p class="contact-line">
-        <span class="contact-label">Dirección:</span> 
-        <span class="contact-value">San Ramón 32, El Campello (Alicante)</span>
-      </p>
-      <p class="contact-line">
-        <span class="contact-label">Horario:</span> 
-        <span class="contact-value">L-V: 8:00-14:00, 16:00-20:00</span>
-      </p>
-      <p class="contact-line">
-        <span class="contact-label">Teléfono:</span> 
-        <a href="tel:+34965630331" class="contact-value contact-link">965 630 331</a>
-      </p>
-      <p class="contact-line">
-        <span class="contact-label">WhatsApp:</span> 
-        <a href="https://wa.me/34667640479" class="contact-value contact-link whatsapp" target="_blank">667 640 479</a>
-      </p>
-    </div>
-    <div class="contact-map">
-      <iframe data-consent-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3131.8473!2d-0.3952!3d38.4382!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6236a70b6e4a6b%3A0x8c5e5a5a5a5a5a5a!2sSan%20Ramon%2032%2C%2003560%20el%20Campello%2C%20Alicante!5e0!3m2!1sen!2ses!4v1642345678901!5m2!1sen!2ses" width="100%" height="300" style="border:0; border-radius: 8px; margin-top: 20px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>'
+    info:
+      address_label: "Dirección"
+      address: "San Ramón 32, El Campello (Alicante)"
+      hours_label: "Horario"
+      hours: "L-V: 8:00-14:00, 16:00-20:00"
+      phone_label: "Teléfono"
+      whatsapp_label: "WhatsApp"
     section: contacto
     name: "Nombre*"
     name-validation: "Por favor ingrese su nombre."
@@ -424,7 +396,7 @@ es: &DEFAULT_ES
     phone-validation: "Por favor ingrese su número de teléfono."
     message: "Describe el problema de tu vehículo*"
     message-validation: "Por favor describa el problema o servicio que necesita."
-    subject: "Consulta desde la web - Talleres EmarElCampello"
+    subject: "Consulta desde la web - Talleres EMAR El Campello"
     submit: "Enviar Consulta"
 
   footer:
@@ -493,7 +465,7 @@ de: &DEFAULT_DE
       - title: "Allgemeine Mechanik"
         text: "Umfassende Reparatur"
         img: assets/img/portfolio/01-thumbnail.jpg
-        alt: "Mechaniker bei der Motorreparatur - Talleres EmarElCampello"
+        alt: "Mechaniker bei der Motorreparatur - Talleres EMAR El Campello"
         
       - title: "Kfz-Elektrik"
         text: "Computer-Diagnose"
@@ -508,7 +480,7 @@ de: &DEFAULT_DE
       - title: "Klimaanlage"
         text: "Kfz-Klimaanlage System"
         img: assets/img/portfolio/04-thumbnail.jpg
-        alt: "Kfz-Klimaanlage Service - Talleres EmarElCampello"
+        alt: "Kfz-Klimaanlage Service - Talleres EMAR El Campello"
         
       - title: "Reifen"
         text: "Montage und Auswuchtung"
@@ -525,7 +497,7 @@ de: &DEFAULT_DE
       title: "Allgemeine Mechanik"
       text: "Umfassende Reparatur und Wartung"
       img: assets/img/portfolio/01-full.jpg
-      alt: "Mechaniker bei der Motorreparatur - Talleres EmarElCampello"
+      alt: "Mechaniker bei der Motorreparatur - Talleres EMAR El Campello"
       content: |
         <p>Kompletter <strong>allgemeine Mechanik</strong> Service für alle Fahrzeugtypen.</p>
         <ul class="list-inline">
@@ -567,7 +539,7 @@ de: &DEFAULT_DE
       title: "Klimaanlage"
       text: "Reparatur und Wartung der Klimaanlage"
       img: assets/img/portfolio/04-full.jpg
-      alt: "Kfz-Klimaanlage Service - Talleres EmarElCampello"
+      alt: "Kfz-Klimaanlage Service - Talleres EMAR El Campello"
       content: |
         <p>Kompletter <strong>Kfz-Klimaanlage</strong> und Fahrzeug-Klimaanlagen-Service.</p>
         <ul class="list-inline">
@@ -608,32 +580,18 @@ de: &DEFAULT_DE
   about:
     title: "Über uns"
     text: "Ihre vertrauenswürdige Werkstatt seit 1982"
-    body: "<strong>Talleres EmarElCampello</strong> wurde <strong>1982</strong> als Familienwerkstatt gegründet und widmet sich seit mehr als 40 Jahren der Pflege und Wartung von Fahrzeugen in El Campello und Umgebung.<br><br>Für uns sind <strong>unsere Kunden das Wichtigste</strong>. Wir suchen immer das Beste für sie und ihre Fahrzeuge, sowohl in <strong>Qualität als auch im Preis</strong>. Unsere Philosophie basiert darauf, einen personalisierten, ehrlichen und professionellen Service zu bieten, weil wir verstehen, dass jeder Kunde und jedes Fahrzeug einzigartige Bedürfnisse hat.<br><br><strong>Wir arbeiten mit den anerkanntesten Marken und Original-Ersatzteilen</strong>, und bieten immer das beste Qualitäts-Preis-Verhältnis. Als <strong>autorisierte AD Parts Werkstatt</strong> garantieren wir Qualität und Professionalität bei jedem Service, den wir durchführen."
+    body: "<strong>Talleres EMAR El Campello</strong> wurde <strong>1982</strong> als Familienwerkstatt gegründet und widmet sich seit mehr als 40 Jahren der Pflege und Wartung von Fahrzeugen in El Campello und Umgebung.<br><br>Für uns sind <strong>unsere Kunden das Wichtigste</strong>. Wir suchen immer das Beste für sie und ihre Fahrzeuge, sowohl in <strong>Qualität als auch im Preis</strong>. Unsere Philosophie basiert darauf, einen personalisierten, ehrlichen und professionellen Service zu bieten, weil wir verstehen, dass jeder Kunde und jedes Fahrzeug einzigartige Bedürfnisse hat.<br><br><strong>Wir arbeiten mit den anerkanntesten Marken und Original-Ersatzteilen</strong>, und bieten immer das beste Qualitäts-Preis-Verhältnis. Als <strong>autorisierte AD Parts Werkstatt</strong> garantieren wir Qualität und Professionalität bei jedem Service, den wir durchführen."
     section: about
 
   contact:
     title: "Kontaktieren Sie uns"
-    text: '<div class="contact-info-inline">
-      <p class="contact-line">
-        <span class="contact-label">Adresse:</span> 
-        <span class="contact-value">San Ramón 32, El Campello (Alicante)</span>
-      </p>
-      <p class="contact-line">
-        <span class="contact-label">Öffnungszeiten:</span> 
-        <span class="contact-value">Mo-Fr: 8:00-14:00, 16:00-20:00</span>
-      </p>
-      <p class="contact-line">
-        <span class="contact-label">Telefon:</span> 
-        <a href="tel:+34965630331" class="contact-value contact-link">965 630 331</a>
-      </p>
-      <p class="contact-line">
-        <span class="contact-label">WhatsApp:</span> 
-        <a href="https://wa.me/34667640479" class="contact-value contact-link whatsapp" target="_blank">667 640 479</a>
-      </p>
-    </div>
-    <div class="contact-map">
-      <iframe data-consent-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3131.8473!2d-0.3952!3d38.4382!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6236a70b6e4a6b%3A0x8c5e5a5a5a5a5a5a!2sSan%20Ramon%2032%2C%2003560%20el%20Campello%2C%20Alicante!5e0!3m2!1sen!2ses!4v1642345678901!5m2!1sen!2ses" width="100%" height="300" style="border:0; border-radius: 8px; margin-top: 20px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>'
+    info:
+      address_label: "Adresse"
+      address: "San Ramón 32, El Campello (Alicante)"
+      hours_label: "Öffnungszeiten"
+      hours: "Mo-Fr: 8:00-14:00, 16:00-20:00"
+      phone_label: "Telefon"
+      whatsapp_label: "WhatsApp"
     section: contact
     name: "Name*"
     name-validation: "Bitte geben Sie Ihren Namen ein."
@@ -643,7 +601,7 @@ de: &DEFAULT_DE
     phone-validation: "Bitte geben Sie Ihre Telefonnummer ein."
     message: "Beschreiben Sie das Problem Ihres Fahrzeugs*"
     message-validation: "Bitte beschreiben Sie das Problem oder die benötigte Dienstleistung."
-    subject: "Web-Anfrage - Talleres EmarElCampello"
+    subject: "Web-Anfrage - Talleres EMAR El Campello"
     submit: "Anfrage senden"
 
   footer:
@@ -660,7 +618,7 @@ de-DE:
 
 "fr": &DEFAULT_FR
   header:
-    title: "Bienvenue chez Talleres EmarElCampello"
+    title: "Bienvenue chez Talleres EMAR El Campello"
     text: "Service rapide et professionnel"
     button: "Nos Services"
     buttonlink: "#services"
@@ -708,7 +666,7 @@ de-DE:
       - title: "Mécanique Générale"
         text: "Réparation Complète"
         img: assets/img/portfolio/01-thumbnail.jpg
-        alt: "Mécanicien travaillant sur la réparation moteur - Talleres EmarElCampello"
+        alt: "Mécanicien travaillant sur la réparation moteur - Talleres EMAR El Campello"
         
       - title: "Électricité Automobile"
         text: "Diagnostic Informatique"
@@ -723,7 +681,7 @@ de-DE:
       - title: "Climatisation"
         text: "Système A/C Automobile"
         img: assets/img/portfolio/04-thumbnail.jpg
-        alt: "Service de climatisation automobile - Talleres EmarElCampello"
+        alt: "Service de climatisation automobile - Talleres EMAR El Campello"
         
       - title: "Pneumatiques"
         text: "Montage et Équilibrage"
@@ -740,7 +698,7 @@ de-DE:
       title: "Mécanique Générale"
       text: "Réparation et entretien complets"
       img: assets/img/portfolio/01-full.jpg
-      alt: "Mécanicien travaillant sur la réparation moteur - Talleres EmarElCampello"
+      alt: "Mécanicien travaillant sur la réparation moteur - Talleres EMAR El Campello"
       content: |
         <p>Service complet de <strong>mécanique générale</strong> pour tous types de véhicules.</p>
         <ul class="list-inline">
@@ -782,7 +740,7 @@ de-DE:
       title: "Climatisation"
       text: "Réparation et entretien du système de climatisation"
       img: assets/img/portfolio/04-full.jpg
-      alt: "Service de climatisation automobile - Talleres EmarElCampello"
+      alt: "Service de climatisation automobile - Talleres EMAR El Campello"
       content: |
         <p>Service complet de <strong>climatisation automobile</strong> et systèmes de conditionnement d'air véhiculaires.</p>
         <ul class="list-inline">
@@ -823,32 +781,18 @@ de-DE:
   about:
     title: "À Propos de Nous"
     text: "Votre atelier de confiance depuis 1982"
-    body: "<strong>Talleres EmarElCampello</strong> fut fondé en <strong>1982</strong> comme un atelier familial qui se consacre depuis plus de 40 ans aux soins et à l'entretien de véhicules à El Campello et environs.<br><br>Pour nous, <strong>le plus important sont nos clients</strong>. Nous cherchons toujours le meilleur pour eux et leurs véhicules, tant en <strong>qualité qu'en prix</strong>. Notre philosophie se base sur l'offre d'un service personnalisé, honnête et professionnel, car nous comprenons que chaque client et chaque véhicule a des besoins uniques.<br><br><strong>Nous travaillons avec les marques les plus reconnues et les pièces détachées officielles</strong>, offrant toujours le meilleur rapport qualité-prix. En tant qu'<strong>atelier agréé AD Parts</strong>, nous garantissons la qualité et le professionnalisme dans chaque service que nous réalisons."
+    body: "<strong>Talleres EMAR El Campello</strong> fut fondé en <strong>1982</strong> comme un atelier familial qui se consacre depuis plus de 40 ans aux soins et à l'entretien de véhicules à El Campello et environs.<br><br>Pour nous, <strong>le plus important sont nos clients</strong>. Nous cherchons toujours le meilleur pour eux et leurs véhicules, tant en <strong>qualité qu'en prix</strong>. Notre philosophie se base sur l'offre d'un service personnalisé, honnête et professionnel, car nous comprenons que chaque client et chaque véhicule a des besoins uniques.<br><br><strong>Nous travaillons avec les marques les plus reconnues et les pièces détachées officielles</strong>, offrant toujours le meilleur rapport qualité-prix. En tant qu'<strong>atelier agréé AD Parts</strong>, nous garantissons la qualité et le professionnalisme dans chaque service que nous réalisons."
     section: about
 
   contact:
     title: "Contactez-nous"
-    text: '<div class="contact-info-inline">
-      <p class="contact-line">
-        <span class="contact-label">Adresse:</span> 
-        <span class="contact-value">San Ramón 32, El Campello (Alicante)</span>
-      </p>
-      <p class="contact-line">
-        <span class="contact-label">Horaires:</span> 
-        <span class="contact-value">Lun-Ven: 8:00-14:00, 16:00-20:00</span>
-      </p>
-      <p class="contact-line">
-        <span class="contact-label">Téléphone:</span> 
-        <a href="tel:+34965630331" class="contact-value contact-link">965 630 331</a>
-      </p>
-      <p class="contact-line">
-        <span class="contact-label">WhatsApp:</span> 
-        <a href="https://wa.me/34667640479" class="contact-value contact-link whatsapp" target="_blank">667 640 479</a>
-      </p>
-    </div>
-    <div class="contact-map">
-      <iframe data-consent-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3131.8473!2d-0.3952!3d38.4382!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6236a70b6e4a6b%3A0x8c5e5a5a5a5a5a5a!2sSan%20Ramon%2032%2C%2003560%20el%20Campello%2C%20Alicante!5e0!3m2!1sen!2ses!4v1642345678901!5m2!1sen!2ses" width="100%" height="300" style="border:0; border-radius: 8px; margin-top: 20px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>'
+    info:
+      address_label: "Adresse"
+      address: "San Ramón 32, El Campello (Alicante)"
+      hours_label: "Horaires"
+      hours: "Lun-Ven: 8:00-14:00, 16:00-20:00"
+      phone_label: "Téléphone"
+      whatsapp_label: "WhatsApp"
     section: contact
     name: "Nom*"
     name-validation: "Veuillez entrer votre nom."
@@ -858,7 +802,7 @@ de-DE:
     phone-validation: "Veuillez entrer votre numéro de téléphone."
     message: "Décrivez le problème de votre véhicule*"
     message-validation: "Veuillez décrire le problème ou le service nécessaire."
-    subject: "Demande web - Talleres EmarElCampello"
+    subject: "Demande web - Talleres EMAR El Campello"
     submit: "Envoyer la Demande"
 
   footer:
@@ -925,7 +869,7 @@ ca: &DEFAULT_CA
       - title: "Mecànica General"
         text: "Reparació Integral"
         img: assets/img/portfolio/01-thumbnail.jpg
-        alt: "Mecànic treballant en reparació de motor - Talleres EmarElCampello"
+        alt: "Mecànic treballant en reparació de motor - Talleres EMAR El Campello"
         
       - title: "Electricitat"
         text: "Diagnòstic Computeritzat"
@@ -940,7 +884,7 @@ ca: &DEFAULT_CA
       - title: "Climatització"
         text: "Sistema d'A/C Automotriu"
         img: assets/img/portfolio/04-thumbnail.jpg
-        alt: "Servei de climatització automotriu - Talleres EmarElCampello"
+        alt: "Servei de climatització automotriu - Talleres EMAR El Campello"
         
       - title: "Pneumàtics"
         text: "Muntatge i Equilibrat"
@@ -955,29 +899,18 @@ ca: &DEFAULT_CA
   about:
     title: "Sobre Nosaltres"
     text: "El teu taller de confiança des de 1982"
-    body: "<strong>Talleres EmarElCampello</strong> va ser fundat el <strong>1982</strong> com un taller familiar que es dedica des de fa més de 40 anys a la cura i manteniment de vehicles a El Campello i voltants.<br><br>Per a nosaltres, <strong>el més important són els nostres clients</strong>. Sempre busquem el millor per a ells i els seus vehicles, tant en <strong>qualitat com en preu</strong>. La nostra filosofia es basa en oferir un servei personalitzat, honest i professional, perquè entenem que cada client i cada vehicle té necessitats úniques.<br><br><strong>Treballem amb les marques més reconegudes i peces de recanvi oficials</strong>, oferint sempre la millor relació qualitat-preu. Com a <strong>taller autoritzat AD Parts</strong>, garantim la qualitat i professionalitat en cada servei que realitzem."
+    body: "<strong>Talleres EMAR El Campello</strong> va ser fundat el <strong>1982</strong> com un taller familiar que es dedica des de fa més de 40 anys a la cura i manteniment de vehicles a El Campello i voltants.<br><br>Per a nosaltres, <strong>el més important són els nostres clients</strong>. Sempre busquem el millor per a ells i els seus vehicles, tant en <strong>qualitat com en preu</strong>. La nostra filosofia es basa en oferir un servei personalitzat, honest i professional, perquè entenem que cada client i cada vehicle té necessitats úniques.<br><br><strong>Treballem amb les marques més reconegudes i peces de recanvi oficials</strong>, oferint sempre la millor relació qualitat-preu. Com a <strong>taller autoritzat AD Parts</strong>, garantim la qualitat i professionalitat en cada servei que realitzem."
     section: nosotros
 
   contact:
     title: "Contacta amb nosaltres"
-    text: '<div class="contact-info-inline">
-      <p class="contact-line">
-        <span class="contact-label">Adreça:</span> 
-        <span class="contact-value">San Ramón 32, El Campello (Alacant)</span>
-      </p>
-      <p class="contact-line">
-        <span class="contact-label">Horaris:</span> 
-        <span class="contact-value">Dl-Dv: 8:00-14:00, 16:00-20:00</span>
-      </p>
-      <p class="contact-line">
-        <span class="contact-label">Telèfon:</span> 
-        <a href="tel:+34965630331" class="contact-value contact-link">965 630 331</a>
-      </p>
-      <p class="contact-line">
-        <span class="contact-label">WhatsApp:</span> 
-        <a href="https://wa.me/34667640479" class="contact-value contact-link whatsapp" target="_blank">667 640 479</a>
-      </p>
-    </div>'
+    info:
+      address_label: "Adreça"
+      address: "San Ramón 32, El Campello (Alacant)"
+      hours_label: "Horaris"
+      hours: "Dl-Dv: 8:00-14:00, 16:00-20:00"
+      phone_label: "Telèfon"
+      whatsapp_label: "WhatsApp"
     section: contacto
     name: "Nom*"
     name-validation: "Si us plau, introdueix el teu nom."
@@ -987,7 +920,7 @@ ca: &DEFAULT_CA
     phone-validation: "Si us plau, introdueix el teu número de telèfon."
     message: "Descriu el problema del teu vehicle*"
     message-validation: "Si us plau, descriu el problema o el servei necessari."
-    subject: "Consulta web - Talleres EmarElCampello"
+    subject: "Consulta web - Talleres EMAR El Campello"
     submit: "Enviar Consulta"
 
   footer:

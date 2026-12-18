@@ -16,10 +16,9 @@ empresa:
   email: "talleresemarelcampello@gmail.com"
   dominio: "talleresemarelcampello.es"
   # Datos de inscripción en el Registro Mercantil (obligatorios para una S.L.
-  # según el art. 10 de la LSSI). Ejemplo:
-  # "Registro Mercantil de Alicante, Tomo 1234, Folio 56, Hoja A-78901, Inscripción 1.ª"
-  # Mientras esté vacío, la línea no se muestra en el aviso legal.
-  registro_mercantil: ""
+  # según el art. 10 de la LSSI). Fuente: BORME-A-2017-239-03 (19/12/2017),
+  # anuncio 493469 de constitución. Si se deja vacío, la línea no se muestra.
+  registro_mercantil: "Registro Mercantil de Alicante, Tomo 4084, Folio 28, Sección 8.ª, Hoja A-157738, Inscripción 1.ª"
 
 # Fecha de la última revisión de los textos legales.
 actualizado: "18 de diciembre de 2026"

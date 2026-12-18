@@ -1,0 +1,91 @@
+# Tests en cada PR y publicación en GitHub Pages al fusionar en master.
+# Ver docs/adr/0004-despliegue-con-github-actions.md.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # AGENTS.md › Reglas: los commits no mencionan herramientas de IA.
+      - name: Mensajes de commit sin menciones a herramientas de IA
+        if: github.event_name == 'pull_request'
+        run: |
+          range="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+          if git log --no-merges --format='%an <%ae>%n%B' "$range" \
+             | grep -inE 'cl[a]ude|anthr[o]pic|co-authored-by|generated with|open[a]i|chatg[p]t|copil[o]t'; then
+            echo "::error::Un commit menciona una herramienta de IA (AGENTS.md). Cambia el mensaje."; exit 1
+          fi
+
+      # Si cambia el Apps Script hay que subir VERSION para saber qué versión está desplegada.
+      - name: VERSION del Apps Script actualizada
+        if: github.event_name == 'pull_request'
+        run: |
+          range="${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}"
+          if ! git diff --quiet "$range" -- apps-script/ \
+             && git cat-file -e "${{ github.event.pull_request.base.sha }}:apps-script/Config.gs" 2>/dev/null \
+             && ! git diff "$range" -- apps-script/Config.gs | grep -qE "^\+const VERSION = "; then
+            echo "::error file=apps-script/Config.gs::Ha cambiado el Apps Script pero no VERSION."; exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - name: Tipos (astro check)
+        run: npm run check
+      - name: Estilo (eslint)
+        run: npm run lint
+      - name: Tests unitarios y del Apps Script
+        run: npm test
+      - name: Construir la web
+        run: npm run build
+      - name: Tests sobre la web construida
+        run: npm run test:build
+      - name: Instalar Chromium para los tests end-to-end
+        run: npx playwright install --with-deps chromium
+      - name: Tests end-to-end (escritorio y móvil)
+        run: npm run test:e2e
+      - name: Informe de Playwright si algo falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/master'
+        with:
+          path: dist
+
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    needs: tests
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

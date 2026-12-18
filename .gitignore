@@ -4,3 +4,6 @@ _site
 .jekyll-cache
 Gemfile.lock
 .claude
+# Dependencias instaladas en local (no se versionan)
+vendor/
+.bundle/

@@ -1,6 +1,39 @@
-<!-- Floating WhatsApp Button -->
-<a href="https://wa.me/34667640479" class="whatsapp-float" target="_blank" aria-label="Contactar por WhatsApp">
-  <i class="fab fa-whatsapp"></i>
-</a>
+{%- comment -%}
+  Pie de página común a todas las páginas (portada y páginas de contenido).
+  Muestra los enlaces legales obligatorios (aviso legal, privacidad y cookies)
+  en el idioma de la página. Los datos salen de _data/legal.yml.
+{%- endcomment -%}
+{%- assign footer_locale = page.locale | default: site.locale | default: "es" | slice: 0, 2 -%}
+{%- assign legal_t = site.data.legal.i18n[footer_locale] | default: site.data.legal.i18n.es -%}
+{%- assign empresa = site.data.legal.empresa -%}
+<!-- Footer -->
+<footer class="footer site-footer" id="footer">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-5 text-md-left">
+        <span class="copyright">&copy; {{ 'now' | date: "%Y" }} {{ empresa.razon_social }} {{ legal_t.derechos }}</span>
+      </div>
+      <div class="col-md-7 text-md-right">
+        <nav aria-label="{{ legal_t.aviso_legal }}">
+          <ul class="list-inline quicklinks legal-links mb-0">
+            <li class="list-inline-item"><a href="{{ site.data.legal.paginas.aviso_legal | relative_url }}" data-legal-link="aviso-legal">{{ legal_t.aviso_legal }}</a></li>
+            <li class="list-inline-item"><a href="{{ site.data.legal.paginas.privacidad | relative_url }}" data-legal-link="privacidad">{{ legal_t.privacidad }}</a></li>
+            <li class="list-inline-item"><a href="{{ site.data.legal.paginas.cookies | relative_url }}" data-legal-link="cookies">{{ legal_t.cookies }}</a></li>
+            <li class="list-inline-item"><a href="#" onclick="window.openCookieSettings && window.openCookieSettings(); return false;" data-legal-link="configurar-cookies">{{ legal_t.configurar_cookies }}</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    {%- if legal_t.version_vinculante != "" %}
+    <div class="row">
+      <div class="col-12 text-center">
+        <small class="text-muted">{{ legal_t.version_vinculante }}</small>
+      </div>
+    </div>
+    {%- endif %}
+  </div>
+</footer>
+<!-- End Footer -->
 
+{% include whatsapp-float.html %}
 {% include cookie-banner.html %}

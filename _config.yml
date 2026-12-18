@@ -49,3 +49,21 @@ plugins:
 
 # Custom JavaScript files to include after footer
 # after_footer_scripts:
+
+# Ficheros del repositorio que no deben publicarse en la web.
+# (Se repiten los valores por defecto de Jekyll porque esta lista los sustituye.)
+exclude:
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/
+  - Rakefile
+  - test/
+  - README.md
+  - AGENTS.md
+  - CLAUDE.md
+  - LICENSE
+  - "INFORME WEB.doc"

@@ -1,69 +1,92 @@
+{%- comment -%}
+  Banner de consentimiento de cookies.
+  - "cookieConsent" (propia, técnica) guarda la elección durante 1 año.
+  - Los iframes con data-consent-src (Google Maps) solo se cargan si se aceptan
+    las cookies; si no, se muestra un aviso con enlace a Google Maps.
+  - window.openCookieSettings() vuelve a mostrar el banner (enlace del pie).
+{%- endcomment -%}
+{%- assign banner_locale = page.locale | default: site.locale | default: "es" | slice: 0, 2 -%}
+{%- assign banner_t = site.data.legal.i18n[banner_locale] | default: site.data.legal.i18n.es -%}
 <!-- Cookie Consent Banner -->
-<div id="cookie-banner" style="display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #2c3e50; color: white; padding: 20px; z-index: 9999; box-shadow: 0 -2px 10px rgba(0,0,0,0.3);">
-  <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: between; flex-wrap: wrap; gap: 15px;">
-    <div style="flex: 1; min-width: 300px;">
-      <p style="margin: 0; font-size: 14px; line-height: 1.4;">
-        Este sitio web utiliza cookies para mejorar tu experiencia de navegación y ofrecerte el mejor servicio posible. 
-        <a href="/legal.html" style="color: #ff6900; text-decoration: underline;" target="_blank">Info Cookies</a> | 
-        <a href="/lopd.html" style="color: #ff6900; text-decoration: underline;" target="_blank">Política de Privacidad</a>
-      </p>
-    </div>
-    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-      <button onclick="rejectCookies()" style="background: transparent; border: 2px solid #ff6900; color: #ff6900; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 14px;">
-        Rechazar
-      </button>
-      <button onclick="acceptCookies()" style="background: #ff6900; border: 2px solid #ff6900; color: white; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 14px;">
-        Aceptar cookies
-      </button>
+<div id="cookie-banner" role="dialog" aria-live="polite" aria-label="{{ banner_t.cookies }}" style="display: none;">
+  <div class="cookie-banner-inner">
+    <p class="cookie-banner-text">
+      {{ banner_t.banner_texto }}
+      <a href="{{ site.data.legal.paginas.cookies | relative_url }}">{{ banner_t.cookies }}</a> |
+      <a href="{{ site.data.legal.paginas.privacidad | relative_url }}">{{ banner_t.privacidad }}</a>
+    </p>
+    <div class="cookie-banner-buttons">
+      <button type="button" class="cookie-btn cookie-btn-reject" onclick="rejectCookies()">{{ banner_t.banner_rechazar }}</button>
+      <button type="button" class="cookie-btn cookie-btn-accept" onclick="acceptCookies()">{{ banner_t.banner_aceptar }}</button>
     </div>
   </div>
 </div>
 
 <script>
-// Simple cookie consent implementation
 (function() {
-  // Check if user has already made a choice
+  var MAP_TEXT = {{ banner_t.mapa_bloqueado | jsonify }};
+  var MAP_LOAD = {{ banner_t.mapa_cargar | jsonify }};
+  var MAP_OPEN = {{ banner_t.mapa_abrir | jsonify }};
+  var MAP_URL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent({{ site.data.legal.empresa.domicilio | jsonify }});
+
   function getCookie(name) {
     var value = "; " + document.cookie;
     var parts = value.split("; " + name + "=");
-    if (parts.length == 2) return parts.pop().split(";").shift();
+    if (parts.length === 2) return parts.pop().split(";").shift();
   }
 
   function setCookie(name, value, days) {
-    var expires = "";
-    if (days) {
-      var date = new Date();
-      date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
-      expires = "; expires=" + date.toUTCString();
+    var date = new Date();
+    date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+    document.cookie = name + "=" + value + "; expires=" + date.toUTCString() + "; path=/; SameSite=Lax";
+  }
+
+  function showBanner() { document.getElementById('cookie-banner').style.display = 'block'; }
+  function hideBanner() { document.getElementById('cookie-banner').style.display = 'none'; }
+
+  // Carga los contenidos de terceros (Google Maps) solo con consentimiento.
+  function loadConsentedEmbeds() {
+    var frames = document.querySelectorAll('iframe[data-consent-src]');
+    for (var i = 0; i < frames.length; i++) {
+      var frame = frames[i];
+      if (!frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-consent-src'));
+      frame.style.display = '';
+      var placeholder = frame.previousElementSibling;
+      if (placeholder && placeholder.className === 'map-consent-placeholder') placeholder.parentNode.removeChild(placeholder);
     }
-    document.cookie = name + "=" + (value || "") + expires + "; path=/";
   }
 
-  function showBanner() {
-    document.getElementById('cookie-banner').style.display = 'block';
+  function blockEmbeds() {
+    var frames = document.querySelectorAll('iframe[data-consent-src]');
+    for (var i = 0; i < frames.length; i++) {
+      var frame = frames[i];
+      frame.removeAttribute('src');
+      frame.style.display = 'none';
+      var prev = frame.previousElementSibling;
+      if (prev && prev.className === 'map-consent-placeholder') continue;
+      var box = document.createElement('div');
+      box.className = 'map-consent-placeholder';
+      var text = document.createElement('p');
+      text.appendChild(document.createTextNode(MAP_TEXT));
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'cookie-btn cookie-btn-accept';
+      button.appendChild(document.createTextNode(MAP_LOAD));
+      button.onclick = function() { window.acceptCookies(); };
+      var link = document.createElement('a');
+      link.href = MAP_URL;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.appendChild(document.createTextNode(MAP_OPEN));
+      box.appendChild(text);
+      box.appendChild(button);
+      box.appendChild(document.createTextNode(' '));
+      box.appendChild(link);
+      frame.parentNode.insertBefore(box, frame);
+    }
   }
 
-  function hideBanner() {
-    document.getElementById('cookie-banner').style.display = 'none';
-  }
-
-  // Global functions for buttons
-  window.acceptCookies = function() {
-    setCookie('cookieConsent', 'accepted', 365);
-    hideBanner();
-    console.log('Cookies accepted');
-    // Here you can load analytics or other tracking scripts
-  };
-
-  window.rejectCookies = function() {
-    setCookie('cookieConsent', 'rejected', 365);
-    hideBanner();
-    console.log('Cookies rejected');
-    // Remove any existing tracking cookies
-    removeCookies();
-  };
-
-  function removeCookies() {
+  function removeThirdPartyCookies() {
     var cookies = ['_ga', '_gat', '_gid'];
     cookies.forEach(function(cookie) {
       document.cookie = cookie + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
@@ -72,11 +95,28 @@
     });
   }
 
-  // Show banner if no consent given
-  window.addEventListener('load', function() {
+  window.acceptCookies = function() {
+    setCookie('cookieConsent', 'accepted', 365);
+    hideBanner();
+    loadConsentedEmbeds();
+  };
+
+  window.rejectCookies = function() {
+    setCookie('cookieConsent', 'rejected', 365);
+    hideBanner();
+    removeThirdPartyCookies();
+    blockEmbeds();
+  };
+
+  window.openCookieSettings = function() { showBanner(); };
+
+  document.addEventListener('DOMContentLoaded', function() {
     var consent = getCookie('cookieConsent');
-    if (!consent) {
-      showBanner();
+    if (consent === 'accepted') {
+      loadConsentedEmbeds();
+    } else {
+      blockEmbeds();
+      if (!consent) showBanner();
     }
   });
 })();

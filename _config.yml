@@ -14,7 +14,7 @@
 #theme: jekyll-agency
 remote_theme: raviriley/agency-jekyll-theme
 
-url    : "https://talleresemarelcampello.github.io" # the base hostname & protocol for your site, e.g. http://example.com
+url    : "https://talleresemarelcampello.es" # dominio público (ver CNAME); se usa en las URLs canónicas y el sitemap
 baseurl: "" # the subpath of your site, e.g. /blog
 
 title      : Talleres EmarElCampello
@@ -46,6 +46,7 @@ markdown: kramdown
 
 plugins:
   - jekyll-remote-theme
+  - jekyll-sitemap
 
 # Custom JavaScript files to include after footer
 # after_footer_scripts:

@@ -166,7 +166,7 @@ export const fr: Dictionary = {
     paragraphs: [
       'Talleres EMAR El Campello est né en 1982 comme garage familial et prend soin des véhicules d’El Campello et des environs depuis plus de 40 ans.',
       'Pour nous, nos clients passent avant tout. Nous recherchons toujours le meilleur pour eux et pour leurs véhicules, en qualité comme en prix, avec un service personnel, honnête et professionnel.',
-      'Nous travaillons avec les marques les plus reconnues et des pièces de qualité. En tant que garage agréé AD Parts, nous garantissons la qualité et le professionnalisme de chaque intervention.',
+      'Nous travaillons avec les marques les plus reconnues et des pièces détachées officielles, toujours au meilleur rapport qualité-prix. En tant que garage agréé AD Parts, nous garantissons la qualité et le professionnalisme de chaque intervention.',
     ],
   },
   form: {

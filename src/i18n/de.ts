@@ -166,7 +166,7 @@ export const de: Dictionary = {
     paragraphs: [
       'Talleres EMAR El Campello wurde 1982 als Familienwerkstatt gegründet und kümmert sich seit über 40 Jahren um die Fahrzeuge in El Campello und Umgebung.',
       'Für uns stehen unsere Kunden an erster Stelle. Wir suchen immer das Beste für sie und ihre Fahrzeuge, in Qualität und Preis, mit persönlichem, ehrlichem und professionellem Service.',
-      'Wir arbeiten mit den bekanntesten Marken und Qualitätsteilen. Als autorisierte AD-Parts-Werkstatt garantieren wir Qualität und Professionalität bei jedem Auftrag.',
+      'Wir arbeiten mit den bekanntesten Marken und Original-Ersatzteilen, immer mit dem besten Preis-Leistungs-Verhältnis. Als autorisierte AD-Parts-Werkstatt garantieren wir Qualität und Professionalität bei jedem Auftrag.',
     ],
   },
   form: {

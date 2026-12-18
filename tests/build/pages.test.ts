@@ -17,6 +17,11 @@ describe.each(CONTENT_PAGES)('%s', (file) => {
     );
   });
 
+  it('el logo muestra el nombre completo, con «El Campello» al mismo tamaño', () => {
+    const names = [...doc.querySelectorAll('header .logo__name')].map((el) => el.textContent?.trim().toUpperCase());
+    expect(names).toEqual(['TALLERES EMAR', 'EL CAMPELLO']);
+  });
+
   it('tiene exactamente un h1', () => {
     expect(doc.querySelectorAll('h1')).toHaveLength(1);
   });

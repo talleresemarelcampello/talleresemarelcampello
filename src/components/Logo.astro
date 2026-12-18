@@ -1,6 +1,5 @@
 ---
 /** Logotipo de la web: símbolo (llave sobre escudo) + nombre. */
-import { BUSINESS } from '../config/business.ts';
 
 interface Props {
   variant?: 'dark' | 'light';
@@ -25,7 +24,7 @@ const { variant = 'dark' } = Astro.props;
   </svg>
   <span class="logo__text">
     <span class="logo__name">Talleres <strong>EMAR</strong></span>
-    <span class="logo__tagline">El Campello · desde {BUSINESS.foundedYear}</span>
+    <span class="logo__name logo__place">El Campello</span>
   </span>
 </span>
 
@@ -58,18 +57,13 @@ const { variant = 'dark' } = Astro.props;
     color: var(--color-primary);
   }
 
-  .logo__tagline {
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+  /* «El Campello» forma parte del nombre: mismo tamaño que «Talleres EMAR». */
+  .logo__place {
+    font-weight: 600;
   }
 
   .logo--dark .logo__name {
     color: var(--color-ink);
-  }
-
-  .logo--dark .logo__tagline {
-    color: var(--color-muted);
   }
 
   .logo--light .logo__name {
@@ -78,9 +72,5 @@ const { variant = 'dark' } = Astro.props;
 
   .logo--light .logo__name strong {
     color: var(--color-sky);
-  }
-
-  .logo--light .logo__tagline {
-    color: #9fb0c8;
   }
 </style>

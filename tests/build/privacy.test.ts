@@ -27,6 +27,15 @@ describe('terceros solo con consentimiento', () => {
   });
 });
 
+describe('aviso de cookies', () => {
+  it.each(HOME_PAGES)('%s separa el texto del aviso de sus enlaces', (file) => {
+    const text = dom(file).querySelector('[data-cookie-banner] p')?.textContent?.replace(/\s+/g, ' ') ?? '';
+    expect(text).toMatch(/[.!] \S/);
+    expect(text).toMatch(/\S · \S/);
+    expect(text).not.toMatch(/\.[A-ZÀ-Ý]/);
+  });
+});
+
 describe('cookies documentadas', () => {
   const policy = read('politica-cookies.html');
 

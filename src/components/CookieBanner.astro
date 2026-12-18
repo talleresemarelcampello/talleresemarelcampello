@@ -16,8 +16,8 @@ const t = getDictionary(Astro.props.locale);
 <section class="cookie-banner" aria-label={t.cookieBanner.label} data-cookie-banner hidden>
   <div class="container cookie-banner__inner">
     <p>
-      {t.cookieBanner.text}
-      <a href={LEGAL_PATHS.cookies}>{t.legal.cookies}</a> ·
+      {t.cookieBanner.text}{' '}
+      <a href={LEGAL_PATHS.cookies}>{t.legal.cookies}</a>{' · '}
       <a href={LEGAL_PATHS.privacy}>{t.legal.privacy}</a>
     </p>
     <div class="cookie-banner__actions">

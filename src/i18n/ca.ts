@@ -160,7 +160,7 @@ export const ca: Dictionary = {
     paragraphs: [
       'Talleres EMAR El Campello va nàixer el 1982 com un taller familiar i fa més de 40 anys que cuida els vehicles del Campello i els voltants.',
       'Per a nosaltres el més important són els nostres clients. Busquem sempre el millor per a ells i per als seus vehicles, en qualitat i en preu, amb un tracte personal, honest i professional.',
-      'Treballem amb les marques més reconegudes i amb recanvis de qualitat. Com a taller autoritzat d’AD Parts, garantim la qualitat i la professionalitat de cada servei.',
+      'Treballem amb les marques més reconegudes i amb recanvis oficials, sempre amb la millor relació qualitat-preu. Com a taller autoritzat d’AD Parts, garantim la qualitat i la professionalitat de cada servei.',
     ],
   },
   form: {

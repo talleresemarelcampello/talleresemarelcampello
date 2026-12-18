@@ -1,0 +1,61 @@
+---
+/**
+ * Sugerencia de idioma no bloqueante en la portada en castellano: si el
+ * navegador está en otro idioma de la web, ofrece cambiar. La elección se
+ * guarda en la cookie de preferencias "lang_preference" (política de cookies).
+ */
+import { LOCALES, getDictionary, homePath } from '../i18n/index.ts';
+
+const options = Object.fromEntries(
+  LOCALES.filter((code) => code !== 'es').map((code) => [
+    code,
+    { url: homePath(code), ...getDictionary(code).languageSuggestion },
+  ]),
+);
+---
+
+<div class="lang-suggestion" role="region" aria-live="polite" data-lang-suggestion data-options={JSON.stringify(options)} hidden>
+  <div class="container lang-suggestion__inner">
+    <p data-lang-suggestion-text></p>
+    <div class="lang-suggestion__actions">
+      <button type="button" class="btn btn--light" data-lang-suggestion-yes></button>
+      <button type="button" class="btn btn--ghost" data-lang-suggestion-no></button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initLanguageSuggestion } from '../scripts/language-suggestion.ts';
+  initLanguageSuggestion();
+</script>
+
+<style>
+  .lang-suggestion {
+    background: var(--color-primary);
+    color: #fff;
+    padding-block: 0.75rem;
+  }
+
+  .lang-suggestion__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .lang-suggestion p {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .lang-suggestion__actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .lang-suggestion .btn {
+    min-height: 2.5rem;
+    padding: 0.4rem 1rem;
+  }
+</style>

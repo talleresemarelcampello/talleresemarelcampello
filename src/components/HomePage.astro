@@ -1,0 +1,40 @@
+---
+/** Portada completa en un idioma. La usan src/pages/index.astro y src/pages/[lang]/index.astro. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from './Hero.astro';
+import Services from './Services.astro';
+import Process from './Process.astro';
+import About from './About.astro';
+import IntakeForm from './IntakeForm.astro';
+import Faq from './Faq.astro';
+import Contact from './Contact.astro';
+import LanguageSuggestion from './LanguageSuggestion.astro';
+import { LOCALES, DEFAULT_LOCALE, getDictionary, homePath, type Locale } from '../i18n/index.ts';
+import { autoRepairJsonLd } from '../lib/seo.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const alternates = Object.fromEntries(LOCALES.map((code) => [code, homePath(code)]));
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.meta.title}
+  description={t.meta.description}
+  path={homePath(locale)}
+  alternates={alternates}
+  jsonLd={autoRepairJsonLd(locale, t)}
+>
+  {locale === DEFAULT_LOCALE && <LanguageSuggestion />}
+  <Hero t={t} />
+  <Services t={t} />
+  <Process t={t} />
+  <About t={t} />
+  <IntakeForm t={t} locale={locale} />
+  <Faq t={t} />
+  <Contact t={t} />
+</BaseLayout>

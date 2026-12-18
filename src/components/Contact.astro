@@ -1,0 +1,140 @@
+---
+import Icon from './Icon.astro';
+import { BUSINESS } from '../config/business.ts';
+import { MAP_QUERY } from '../config/site.ts';
+import { SECTION } from '../config/sections.ts';
+import type { Dictionary } from '../i18n/index.ts';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+const query = encodeURIComponent(MAP_QUERY);
+const mapEmbed = `https://www.google.com/maps?q=${query}&output=embed`;
+const mapLink = `https://www.google.com/maps/search/?api=1&query=${query}`;
+---
+
+<section class="section" id={SECTION.contact} aria-labelledby="contact-title">
+  <div class="container">
+    <header class="section-header">
+      <h2 id="contact-title">{t.contact.title}</h2>
+      <p>{t.contact.subtitle}</p>
+    </header>
+    <div class="contact">
+      <ul class="contact__list">
+        <li>
+          <Icon name="pin" />
+          <div><strong>{t.contact.address}</strong><span>{BUSINESS.address.full}</span></div>
+        </li>
+        <li>
+          <Icon name="clock" />
+          <div><strong>{t.contact.hours}</strong><span>{t.contact.hoursText}</span></div>
+        </li>
+        <li>
+          <Icon name="phone" />
+          <div>
+            <strong>{t.contact.phone}</strong><a href={BUSINESS.phone.href}>{BUSINESS.phone.display}</a>
+          </div>
+        </li>
+        <li>
+          <Icon name="whatsapp" />
+          <div>
+            <strong>{t.contact.whatsapp}</strong><a href={BUSINESS.whatsapp.href} target="_blank" rel="noopener"
+              >{BUSINESS.whatsapp.display}</a
+            >
+          </div>
+        </li>
+        <li>
+          <Icon name="mail" />
+          <div><strong>{t.contact.email}</strong><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></div>
+        </li>
+      </ul>
+
+      <div class="map">
+        <iframe
+          data-consent-src={mapEmbed}
+          title={t.contact.mapTitle}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          hidden></iframe>
+        <div class="map__placeholder" data-consent-placeholder>
+          <Icon name="pin" size={40} />
+          <p>{t.contact.mapBlocked}</p>
+          <button type="button" class="btn btn--primary" data-consent-accept>{t.contact.mapLoad}</button>
+          <a href={mapLink} target="_blank" rel="noopener" data-map-link>{t.contact.mapOpen}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 2rem;
+  }
+
+  .contact__list {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    align-content: start;
+  }
+
+  .contact__list li {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .contact__list :global(.icon) {
+    flex-shrink: 0;
+    color: var(--color-primary);
+  }
+
+  .contact__list div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .map {
+    min-height: 22rem;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+  }
+
+  .map iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 22rem;
+    border: 0;
+  }
+
+  .map__placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    height: 100%;
+    min-height: 22rem;
+    padding: 2rem;
+    text-align: center;
+    color: var(--color-muted);
+  }
+
+  .map__placeholder[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 60rem) {
+    .contact {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

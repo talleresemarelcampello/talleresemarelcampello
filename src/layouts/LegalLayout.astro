@@ -1,0 +1,21 @@
+---
+/** Páginas legales (en castellano, que es la versión vinculante). */
+import BaseLayout from './BaseLayout.astro';
+import { BUSINESS, LEGAL_UPDATED } from '../config/business.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+}
+
+const { title, description, path } = Astro.props;
+---
+
+<BaseLayout locale="es" title={`${title} | ${BUSINESS.tradeName}`} description={description} path={path}>
+  <article class="section container prose legal-page">
+    <h1>{title}</h1>
+    <p class="updated">Última actualización: {LEGAL_UPDATED}</p>
+    <slot />
+  </article>
+</BaseLayout>

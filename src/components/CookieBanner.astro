@@ -1,0 +1,68 @@
+---
+/**
+ * Aviso de cookies. Hasta que el visitante acepta, ningún iframe de terceros
+ * se carga: usan data-consent-src en lugar de src (ver src/scripts/consent.ts).
+ */
+import { LEGAL_PATHS } from '../config/site.ts';
+import { getDictionary, type Locale } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const t = getDictionary(Astro.props.locale);
+---
+
+<section class="cookie-banner" aria-label={t.cookieBanner.label} data-cookie-banner hidden>
+  <div class="container cookie-banner__inner">
+    <p>
+      {t.cookieBanner.text}
+      <a href={LEGAL_PATHS.cookies}>{t.legal.cookies}</a> ·
+      <a href={LEGAL_PATHS.privacy}>{t.legal.privacy}</a>
+    </p>
+    <div class="cookie-banner__actions">
+      <button type="button" class="btn btn--ghost" data-consent-reject>{t.cookieBanner.reject}</button>
+      <button type="button" class="btn btn--light" data-consent-accept>{t.cookieBanner.accept}</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initConsent } from '../scripts/consent.ts';
+  initConsent();
+</script>
+
+<style>
+  .cookie-banner {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 70;
+    background: var(--color-navy-800);
+    color: #fff;
+    padding-block: 1rem;
+    box-shadow: 0 -8px 30px rgb(0 0 0 / 0.2);
+  }
+
+  .cookie-banner a {
+    color: #fff;
+  }
+
+  .cookie-banner__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .cookie-banner p {
+    margin: 0;
+    flex: 1 1 28rem;
+    font-size: var(--text-sm);
+  }
+
+  .cookie-banner__actions {
+    display: flex;
+    gap: 0.75rem;
+  }
+</style>

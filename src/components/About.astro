@@ -1,0 +1,116 @@
+---
+import { Image } from 'astro:assets';
+import workshopImage from '../assets/img/taller.jpg';
+import injectorsImage from '../assets/img/inyectores.jpg';
+import { SECTION } from '../config/sections.ts';
+import type { Dictionary } from '../i18n/index.ts';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+---
+
+<section class="section" id={SECTION.about} aria-labelledby="about-title">
+  <div class="container about">
+    <div class="about__text">
+      <p class="eyebrow">{t.about.subtitle}</p>
+      <h2 id="about-title">{t.about.title}</h2>
+      {t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <dl class="facts">
+        {
+          t.about.facts.map((fact) => (
+            <div class="fact">
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <div class="about__photos" aria-hidden="true">
+      <Image src={workshopImage} alt="" widths={[400, 800]} sizes="(min-width: 60rem) 30rem, 90vw" />
+      <Image src={injectorsImage} alt="" widths={[320, 640]} sizes="(min-width: 60rem) 20rem, 60vw" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .about__text h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .about__text > p {
+    color: var(--color-muted);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 2rem 0 0;
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 1rem;
+    border-radius: var(--radius);
+    background: var(--color-surface-alt);
+  }
+
+  .fact dd {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--color-primary);
+  }
+
+  .fact dt {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .about__photos {
+    position: relative;
+    padding-bottom: 3rem;
+  }
+
+  .about__photos :global(img) {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    object-fit: cover;
+  }
+
+  .about__photos :global(img:first-child) {
+    width: 85%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .about__photos :global(img:last-child) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 50%;
+    aspect-ratio: 4 / 3;
+    border: 6px solid var(--color-surface);
+  }
+
+  @media (max-width: 60rem) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+
+    .facts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

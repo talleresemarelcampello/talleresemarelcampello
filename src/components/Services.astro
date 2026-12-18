@@ -1,0 +1,111 @@
+---
+import Icon from './Icon.astro';
+import { SECTION } from '../config/sections.ts';
+import { SERVICE_ICONS, SERVICE_IDS } from '../config/services.ts';
+import type { Dictionary } from '../i18n/index.ts';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+---
+
+<section class="section" id={SECTION.services} aria-labelledby="services-title">
+  <div class="container">
+    <header class="section-header">
+      <h2 id="services-title">{t.services.title}</h2>
+      <p>{t.services.subtitle}</p>
+    </header>
+    <ul class="services">
+      {
+        SERVICE_IDS.map((id) => (
+          <li class="card service" data-service-card={id}>
+            <span class="service__icon">
+              <Icon name={SERVICE_ICONS[id]} size={28} />
+            </span>
+            <h3>{t.services.items[id].title}</h3>
+            <p>{t.services.items[id].desc}</p>
+            <a
+              class="service__link"
+              href={`#${SECTION.form}`}
+              data-book-kind="appointment"
+              data-book-service={id}
+            >
+              {t.services.book}
+              <span class="visually-hidden">: {t.services.items[id].title}</span>
+              <Icon name="arrow" size={18} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .services {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .service {
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .service:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: #b9c7de;
+  }
+
+  .service__icon {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: 1.1rem;
+    border-radius: 0.9rem;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+
+  .service h3 {
+    font-size: var(--text-lg);
+  }
+
+  .service p {
+    color: var(--color-muted);
+    flex: 1;
+  }
+
+  @media (max-width: 60rem) {
+    .services {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .services {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .service__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+</style>

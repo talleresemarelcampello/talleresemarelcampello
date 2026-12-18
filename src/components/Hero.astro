@@ -1,0 +1,137 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import heroImage from '../assets/img/motor.jpg';
+import { BUSINESS } from '../config/business.ts';
+import { SECTION } from '../config/sections.ts';
+import type { Dictionary } from '../i18n/index.ts';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+---
+
+<section class="hero">
+  <Image
+    class="hero__bg"
+    src={heroImage}
+    alt=""
+    widths={[640, 1024, 1600]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <div class="container hero__content">
+    <p class="hero__eyebrow">{t.hero.eyebrow}</p>
+    <h1>{t.hero.title}</h1>
+    <p class="hero__subtitle">{t.hero.subtitle}</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href={`#${SECTION.form}`} data-book-kind="appointment">
+        <Icon name="calendar" size={20} />
+        {t.hero.primary}
+      </a>
+      <a class="btn btn--ghost" href={`#${SECTION.form}`} data-book-kind="quote">{t.hero.secondary}</a>
+      <a class="btn btn--ghost hero__phone" href={BUSINESS.phone.href}>
+        <Icon name="phone" size={20} />
+        {BUSINESS.phone.display}
+      </a>
+    </div>
+    <ul class="hero__highlights">
+      {
+        t.hero.highlights.map((item) => (
+          <li>
+            <Icon name="check" size={18} />
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #fff;
+    background: var(--color-navy-900);
+    padding-block: clamp(4.5rem, 3rem + 8vw, 9rem);
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.45;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, rgb(10 26 51 / 0.97) 0%, rgb(15 39 71 / 0.85) 45%, rgb(29 78 216 / 0.35) 100%);
+  }
+
+  .hero__content {
+    max-width: var(--container);
+  }
+
+  .hero__eyebrow {
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    border-radius: 999px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-sky);
+  }
+
+  .hero h1 {
+    color: #fff;
+    font-size: var(--text-3xl);
+    max-width: 16ch;
+    margin-block: 1rem;
+  }
+
+  .hero__subtitle {
+    max-width: 40rem;
+    font-size: var(--text-lg);
+    color: #dbe6f5;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block: 2rem;
+  }
+
+  .hero__highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.75rem 1.5rem;
+    max-width: 52rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: #dbe6f5;
+  }
+
+  .hero__highlights li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero__highlights :global(.icon) {
+    flex-shrink: 0;
+    color: var(--color-sky);
+  }
+</style>

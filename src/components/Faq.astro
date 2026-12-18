@@ -1,0 +1,77 @@
+---
+import { SECTION } from '../config/sections.ts';
+import type { Dictionary } from '../i18n/index.ts';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+---
+
+<section class="section section--alt" id={SECTION.faq} aria-labelledby="faq-title">
+  <div class="container faq">
+    <header class="section-header">
+      <h2 id="faq-title">{t.faq.title}</h2>
+    </header>
+    <div class="faq__list">
+      {
+        t.faq.items.map((item) => (
+          <details class="faq__item">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__list {
+    max-width: 48rem;
+    margin-inline: auto;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .faq__item {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .faq__item summary {
+    position: relative;
+    padding: 1.1rem 3rem 1.1rem 1.25rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__item summary::after {
+    content: '+';
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--color-primary);
+  }
+
+  .faq__item[open] summary::after {
+    content: '−';
+  }
+
+  .faq__item p {
+    margin: 0;
+    padding: 0 1.25rem 1.25rem;
+    color: var(--color-muted);
+  }
+</style>

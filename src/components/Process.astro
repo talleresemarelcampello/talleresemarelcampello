@@ -1,0 +1,83 @@
+---
+import { SECTION } from '../config/sections.ts';
+import type { Dictionary } from '../i18n/index.ts';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+---
+
+<section class="section process" id={SECTION.process} aria-labelledby="process-title">
+  <div class="container">
+    <header class="section-header">
+      <h2 id="process-title">{t.process.title}</h2>
+      <p>{t.process.subtitle}</p>
+    </header>
+    <ol class="steps">
+      {
+        t.process.steps.map((step) => (
+          <li class="step">
+            <h3>{step.title}</h3>
+            <p>{step.desc}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process {
+    background: linear-gradient(160deg, var(--color-navy-900), var(--color-navy-800));
+    color: #c9d6ea;
+  }
+
+  .process :global(.section-header h2) {
+    color: #fff;
+  }
+
+  .process :global(.section-header p) {
+    color: #c9d6ea;
+  }
+
+  .steps {
+    counter-reset: step;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    counter-increment: step;
+    position: relative;
+    padding: 1.75rem 1.5rem 1.5rem;
+    background: rgb(255 255 255 / 0.05);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: var(--radius);
+  }
+
+  .step::before {
+    content: counter(step, decimal-leading-zero);
+    display: block;
+    margin-bottom: 0.75rem;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--color-sky);
+    line-height: 1;
+  }
+
+  .step h3 {
+    font-size: var(--text-lg);
+    color: #fff;
+  }
+
+  .step p {
+    color: #c9d6ea;
+    margin: 0;
+  }
+</style>

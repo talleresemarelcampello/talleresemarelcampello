@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BUSINESS } from '../config/business.ts';
+import { getDictionary } from '../i18n/index.ts';
+
+const t = getDictionary('es');
+---
+
+<BaseLayout
+  locale="es"
+  title={`${t.notFound.title} | ${BUSINESS.tradeName}`}
+  description={t.notFound.text}
+  path="/404.html"
+  noindex
+>
+  <section class="section container not-found">
+    <h1>{t.notFound.title}</h1>
+    <p>{t.notFound.text}</p>
+    <a class="btn btn--primary" href="/">{t.notFound.back}</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    text-align: center;
+    min-height: 50vh;
+  }
+</style>

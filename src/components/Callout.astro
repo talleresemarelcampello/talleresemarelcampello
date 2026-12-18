@@ -1,0 +1,68 @@
+---
+/** Llamada a la acción para quien prefiere hablar: teléfono y WhatsApp. */
+import Icon from './Icon.astro';
+import OpeningStatus from './OpeningStatus.astro';
+import { BUSINESS } from '../config/business.ts';
+import type { Dictionary, Locale } from '../i18n/index.ts';
+
+interface Props {
+  t: Dictionary;
+  locale: Locale;
+}
+
+const { t, locale } = Astro.props;
+---
+
+<section class="callout" aria-labelledby="callout-title">
+  <div class="container callout__inner">
+    <div>
+      <h2 id="callout-title">{t.callout.title}</h2>
+      <p>{t.callout.text}</p>
+      <OpeningStatus t={t} locale={locale} />
+    </div>
+    <div class="callout__actions">
+      <a class="btn btn--light btn--lg" href={BUSINESS.phone.href}>
+        <Icon name="phone" size={20} />
+        {t.callout.call} · {BUSINESS.phone.display}
+      </a>
+      <a class="btn btn--ghost btn--lg" href={BUSINESS.whatsapp.href} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={20} />
+        {t.callout.whatsapp}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .callout {
+    color: #fff;
+    background:
+      radial-gradient(40rem 20rem at 100% 0%, rgb(124 196 255 / 0.25), transparent 60%),
+      linear-gradient(120deg, var(--color-primary-hover), var(--color-navy-800));
+    padding-block: clamp(3rem, 2rem + 3vw, 4.5rem);
+  }
+
+  .callout__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .callout h2 {
+    color: #fff;
+    font-size: var(--text-2xl);
+  }
+
+  .callout p {
+    color: #dbe6f5;
+    max-width: 36rem;
+  }
+
+  .callout__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>

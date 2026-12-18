@@ -1,0 +1,148 @@
+---
+import Icon from './Icon.astro';
+import { BUSINESS } from '../config/business.ts';
+import { LEGAL_PATHS } from '../config/site.ts';
+import { getDictionary, type Locale } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div>
+      <p class="site-footer__brand">{BUSINESS.tradeName}</p>
+      <p>{t.about.subtitle}</p>
+    </div>
+    <div>
+      <h2 class="site-footer__title">{t.nav.contact}</h2>
+      <ul class="site-footer__list">
+        <li><Icon name="pin" size={18} /><span>{BUSINESS.address.full}</span></li>
+        <li><Icon name="phone" size={18} /><a href={BUSINESS.phone.href}>{BUSINESS.phone.display}</a></li>
+        <li>
+          <Icon name="whatsapp" size={18} /><a href={BUSINESS.whatsapp.href} rel="noopener" target="_blank"
+            >{BUSINESS.whatsapp.display}</a
+          >
+        </li>
+        <li><Icon name="mail" size={18} /><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="site-footer__title">{t.contact.hours}</h2>
+      <p>{t.contact.hoursText}</p>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <p>&copy; {year} {BUSINESS.legalName} {t.legal.rights}</p>
+    <nav aria-label={t.legal.notice}>
+      <ul class="site-footer__legal">
+        <li><a href={LEGAL_PATHS.notice} data-legal-link="aviso-legal">{t.legal.notice}</a></li>
+        <li><a href={LEGAL_PATHS.privacy} data-legal-link="privacidad">{t.legal.privacy}</a></li>
+        <li><a href={LEGAL_PATHS.cookies} data-legal-link="cookies">{t.legal.cookies}</a></li>
+        <li>
+          <button type="button" class="link-button" data-cookie-settings data-legal-link="configurar-cookies"
+            >{t.legal.cookieSettings}</button
+          >
+        </li>
+      </ul>
+    </nav>
+    {t.legal.bindingVersion && <p class="site-footer__note">{t.legal.bindingVersion}</p>}
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-navy-900);
+    color: #c9d4e5;
+    padding-top: 3.5rem;
+    padding-bottom: 6rem;
+    font-size: var(--text-sm);
+  }
+
+  .site-footer a,
+  .link-button {
+    color: #fff;
+  }
+
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 2rem;
+  }
+
+  .site-footer__brand {
+    color: #fff;
+    font-weight: 700;
+    font-size: var(--text-lg);
+    margin-bottom: 0.5rem;
+  }
+
+  .site-footer__title {
+    color: #fff;
+    font-size: var(--text-base);
+    margin-bottom: 0.75rem;
+  }
+
+  .site-footer__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .site-footer__list li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+
+  .site-footer__list :global(.icon) {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    color: var(--color-sky);
+  }
+
+  .site-footer__bottom {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .site-footer__bottom p {
+    margin: 0;
+  }
+
+  .site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+  }
+
+  .site-footer__note {
+    flex-basis: 100%;
+    color: #9fb0c8;
+  }
+</style>

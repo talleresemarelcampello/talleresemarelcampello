@@ -1,0 +1,44 @@
+---
+/**
+ * Envoltorio de un campo del formulario de entrada: etiqueta, marca de
+ * "opcional", ayuda y mensaje de error. La visibilidad y la obligatoriedad
+ * iniciales son las del formulario de cita; intake-form.ts las cambia al
+ * elegir otro tipo.
+ */
+import { INITIAL_KIND, fieldIds } from '../lib/forms/dom.ts';
+import { isRequired, isVisible, type FieldName } from '../lib/forms/fields.ts';
+
+interface Props {
+  name: FieldName;
+  /** Vacío para casillas sueltas (llevan su propio texto). */
+  label: string;
+  optionalText: string;
+  hint?: string;
+  /** "group" para grupos de casillas o botones de opción (usa fieldset/legend). */
+  as?: 'single' | 'group';
+  class?: string;
+}
+
+const { name, label, optionalText, hint, as = 'single', class: className } = Astro.props;
+const ids = fieldIds(name);
+const hidden = !isVisible(INITIAL_KIND, name);
+const required = isRequired(INITIAL_KIND, name);
+const Wrapper = as === 'group' ? 'fieldset' : 'div';
+---
+
+<Wrapper class:list={['field', className]} data-field={name} hidden={hidden}>
+  {
+    !label ? null : as === 'group' ? (
+      <legend class="field__label">
+        {label} <span class="field__optional" data-optional hidden={required}>({optionalText})</span>
+      </legend>
+    ) : (
+      <label class="field__label" for={ids.input}>
+        {label} <span class="field__optional" data-optional hidden={required}>({optionalText})</span>
+      </label>
+    )
+  }
+  {hint && <p class="field__hint" id={ids.hint}>{hint}</p>}
+  <slot />
+  <p class="field__error" id={ids.error} data-error-for={name}></p>
+</Wrapper>

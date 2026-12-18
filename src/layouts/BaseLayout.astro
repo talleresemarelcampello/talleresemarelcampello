@@ -1,0 +1,75 @@
+---
+/**
+ * Estructura común de todas las páginas: <head> (SEO), cabecera, pie, aviso
+ * de cookies y botones flotantes de contacto.
+ */
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import TopBar from '../components/TopBar.astro';
+import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import FloatingContact from '../components/FloatingContact.astro';
+import { SITE_URL } from '../config/site.ts';
+import { BUSINESS } from '../config/business.ts';
+import { DEFAULT_LOCALE, HTML_LANG, getDictionary, type Locale } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Ruta canónica de esta página ("/", "/en/", "/aviso-legal.html"…). */
+  path: string;
+  /** Versiones de esta página en otros idiomas (hreflang). */
+  alternates?: Partial<Record<Locale, string>>;
+  noindex?: boolean;
+  /** Datos estructurados schema.org de la página. */
+  jsonLd?: Record<string, unknown>;
+}
+
+const { locale, title, description, path, alternates = {}, noindex = false, jsonLd } = Astro.props;
+const t = getDictionary(locale);
+const canonical = new URL(path, SITE_URL).href;
+const ogImage = new URL('/og-image.jpg', SITE_URL).href;
+const defaultAlternate = alternates[DEFAULT_LOCALE];
+---
+
+<!doctype html>
+<html lang={HTML_LANG[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {
+      Object.entries(alternates).map(([lang, href]) => (
+        <link rel="alternate" hreflang={HTML_LANG[lang as Locale]} href={new URL(href, SITE_URL).href} />
+      ))
+    }
+    {defaultAlternate && <link rel="alternate" hreflang="x-default" href={new URL(defaultAlternate, SITE_URL).href} />}
+    <meta name="theme-color" content="#0f2747" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={BUSINESS.tradeName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={HTML_LANG[locale].replace('-', '_')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">{t.nav.skip}</a>
+    <TopBar locale={locale} />
+    <Header locale={locale} currentPath={path} />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <FloatingContact locale={locale} />
+    <CookieBanner locale={locale} />
+  </body>
+</html>

@@ -1,0 +1,63 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { BUSINESS } from '../config/business.ts';
+---
+
+<LegalLayout
+  title="Aviso legal"
+  description="Aviso legal de la web de Talleres EMAR El Campello: datos del titular, condiciones de uso y responsabilidad."
+  path="/aviso-legal.html"
+>
+<h2>1. Datos identificativos del titular</h2>
+
+<p>En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), te informamos de que este sitio web, accesible en <strong>{BUSINESS.domain}</strong>, es titularidad de:</p>
+
+<ul>
+  <li><strong>Titular:</strong> {BUSINESS.legalName}</li>
+  <li><strong>Nombre comercial:</strong> {BUSINESS.tradeName}</li>
+  <li><strong>CIF:</strong> {BUSINESS.taxId}</li>
+  <li><strong>Domicilio:</strong> {BUSINESS.address.full}</li>
+  <li><strong>Teléfono:</strong> <a href={BUSINESS.phone.href}>{BUSINESS.phone.display}</a></li>
+  <li><strong>Correo electrónico:</strong> <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></li>
+  {BUSINESS.commercialRegistry && <li><strong>Datos registrales:</strong> {BUSINESS.commercialRegistry}</li>}
+</ul>
+
+<h2>2. Objeto</h2>
+
+<p>Este sitio web ofrece información sobre los servicios de taller mecánico que presta {BUSINESS.legalName} en El Campello (mecánica general, electricidad, inyección, climatización, Pre-ITV y otros) y permite a los usuarios contactar con el taller por teléfono, WhatsApp, correo electrónico o a través de los formularios de cita, presupuesto y consulta.</p>
+
+<p>La navegación por este sitio web te atribuye la condición de usuario e implica la aceptación de este aviso legal. Si no estás de acuerdo con él, te pedimos que no utilices la web.</p>
+
+<h2>3. Condiciones de uso</h2>
+
+<p>El usuario se compromete a hacer un uso adecuado y lícito del sitio web y de sus contenidos, de acuerdo con la legislación vigente, la buena fe y el orden público. Queda prohibido, en particular:</p>
+
+<ul>
+  <li>Utilizar la web con fines ilícitos o lesivos para los derechos e intereses de {BUSINESS.legalName} o de terceros.</li>
+  <li>Dañar, inutilizar o sobrecargar la web, o impedir su normal funcionamiento.</li>
+  <li>Enviar a través de los formularios información falsa o datos de terceros sin su autorización.</li>
+</ul>
+
+<h2>4. Propiedad intelectual e industrial</h2>
+
+<p>Los contenidos de este sitio web (textos, fotografías, logotipos, marcas y demás signos distintivos) pertenecen a {BUSINESS.legalName} o a terceros que han autorizado su uso, y están protegidos por la normativa de propiedad intelectual e industrial. Queda prohibida su reproducción, distribución, comunicación pública o transformación sin autorización expresa, salvo para uso personal y privado.</p>
+
+
+<h2>5. Responsabilidad</h2>
+
+<p>{BUSINESS.legalName} procura que la información publicada sea correcta y esté actualizada, pero no garantiza la ausencia de errores ni se hace responsable de las decisiones tomadas a partir de ella. Los precios y plazos de cualquier reparación se confirman siempre mediante presupuesto en el taller.</p>
+
+<p>{BUSINESS.legalName} no se hace responsable de las interrupciones del servicio, errores de conexión o daños causados por virus u otros elementos ajenos a su control, y se reserva el derecho a modificar el contenido y el diseño de la web sin previo aviso.</p>
+
+<h2>6. Enlaces a sitios de terceros</h2>
+
+<p>Esta web contiene enlaces a servicios de terceros (por ejemplo, WhatsApp o Google Maps). {BUSINESS.legalName} no controla esos sitios y no se hace responsable de sus contenidos ni de sus políticas de privacidad. Si tienes conocimiento de que algún enlace remite a contenidos ilícitos, te agradeceremos que nos lo comuniques.</p>
+
+<h2>7. Protección de datos y cookies</h2>
+
+<p>El tratamiento de tus datos personales se explica en la <a href="/politica-privacidad.html">política de privacidad</a> y el uso de cookies en la <a href="/politica-cookies.html">política de cookies</a>.</p>
+
+<h2>8. Legislación aplicable y jurisdicción</h2>
+
+<p>Este aviso legal se rige por la legislación española. Para la resolución de cualquier controversia, las partes se someten a los juzgados y tribunales de Alicante, salvo que la normativa de consumidores y usuarios establezca otro fuero, en cuyo caso será competente el del domicilio del consumidor.</p>
+</LegalLayout>

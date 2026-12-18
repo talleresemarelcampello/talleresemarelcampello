@@ -1,0 +1,70 @@
+---
+/** Botones fijos de WhatsApp (siempre) y de llamada (solo en móvil). */
+import Icon from './Icon.astro';
+import { BUSINESS } from '../config/business.ts';
+import { getDictionary, type Locale } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const t = getDictionary(Astro.props.locale);
+---
+
+<div class="floating">
+  <a class="floating__btn floating__btn--call" href={BUSINESS.phone.href} aria-label={t.floating.call}>
+    <Icon name="phone" size={26} />
+  </a>
+  <a
+    class="floating__btn floating__btn--whatsapp"
+    href={BUSINESS.whatsapp.href}
+    target="_blank"
+    rel="noopener"
+    aria-label={t.floating.whatsapp}
+    data-whatsapp-float
+  >
+    <Icon name="whatsapp" size={28} />
+  </a>
+</div>
+
+<style>
+  .floating {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .floating__btn {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    color: #fff;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease;
+  }
+
+  .floating__btn:hover {
+    color: #fff;
+    transform: scale(1.06);
+  }
+
+  .floating__btn--whatsapp {
+    background: var(--color-whatsapp);
+  }
+
+  .floating__btn--call {
+    background: var(--color-primary);
+  }
+
+  @media (min-width: 60rem) {
+    .floating__btn--call {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,199 @@
+---
+import Icon from './Icon.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import Logo from './Logo.astro';
+import { BUSINESS } from '../config/business.ts';
+import { SECTION } from '../config/sections.ts';
+import { getDictionary, homePath, type Locale } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+const t = getDictionary(locale);
+const home = homePath(locale);
+const links = [
+  { id: SECTION.services, label: t.nav.services },
+  { id: SECTION.process, label: t.nav.process },
+  { id: SECTION.about, label: t.nav.about },
+  { id: SECTION.faq, label: t.nav.faq },
+  { id: SECTION.contact, label: t.nav.contact },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="brand" href={home}>
+      <Logo />
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-menu-toggle
+    >
+      <Icon name="menu" />
+      <span class="visually-hidden">{t.nav.menu}</span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label={t.nav.menu} data-menu>
+      <ul class="site-nav__links">
+        {
+          links.map((link) => (
+            <li>
+              <a href={`${home}#${link.id}`}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="site-nav__actions">
+        <LanguageSwitcher locale={locale} currentPath={currentPath} />
+        <a class="header-phone" href={BUSINESS.phone.href}>
+          <Icon name="phone" size={18} />
+          <span>{BUSINESS.phone.display}</span>
+        </a>
+        <a class="btn btn--primary header-cta" href={`${home}#${SECTION.form}`}>{t.nav.book}</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { initMenu } from '../scripts/menu.ts';
+  initMenu();
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(255 255 255 / 0.94);
+    backdrop-filter: saturate(180%) blur(10px);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--header-height);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .menu-toggle {
+    display: none;
+    padding: 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .site-nav__links {
+    display: flex;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav__links a {
+    color: var(--color-text);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .site-nav__links a:hover {
+    color: var(--color-primary);
+  }
+
+  .site-nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .header-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .header-cta {
+    min-height: 2.6rem;
+    padding: 0.5rem 1.1rem;
+  }
+
+  @media (max-width: 68rem) {
+    .header-phone span {
+      display: none;
+    }
+  }
+
+  @media (max-width: 60rem) {
+    .menu-toggle {
+      display: inline-flex;
+    }
+
+    .site-nav {
+      position: absolute;
+      inset: var(--header-height) 0 auto 0;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1rem;
+      padding: 1rem 1.25rem 1.5rem;
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      box-shadow: var(--shadow);
+    }
+
+    .site-nav[data-open] {
+      display: flex;
+    }
+
+    .site-nav__links {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .site-nav__links a {
+      display: block;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .site-nav__actions {
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .header-phone span {
+      display: inline;
+    }
+  }
+</style>

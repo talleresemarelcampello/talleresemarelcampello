@@ -1,0 +1,100 @@
+---
+/**
+ * Selector de idioma. Lleva a la portada de cada idioma (las páginas legales
+ * solo existen en castellano, que es la versión vinculante).
+ */
+import Icon from './Icon.astro';
+import { LANGUAGE_NAMES, LOCALES, HTML_LANG, getDictionary, homePath, type Locale } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<details class="lang" data-lang-switcher>
+  <summary>
+    <Icon name="globe" size={18} />
+    <span class="visually-hidden">{t.nav.language}:</span>
+    <span>{locale.toUpperCase()}</span>
+  </summary>
+  <ul>
+    {
+      LOCALES.map((code) => (
+        <li>
+          <a
+            href={homePath(code)}
+            hreflang={HTML_LANG[code]}
+            lang={HTML_LANG[code]}
+            data-locale={code}
+            aria-current={code === locale && currentPath === homePath(code) ? 'page' : undefined}
+          >
+            {LANGUAGE_NAMES[code]}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>
+
+<style>
+  .lang {
+    position: relative;
+  }
+
+  .lang summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .lang summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .lang ul {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 10rem;
+    margin: 0;
+    padding: 0.4rem;
+    list-style: none;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    z-index: 60;
+  }
+
+  .lang a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.4rem;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .lang a:hover,
+  .lang a[aria-current] {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-hover);
+  }
+
+  @media (max-width: 60rem) {
+    .lang ul {
+      left: 0;
+      right: auto;
+    }
+  }
+</style>

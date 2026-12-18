@@ -1,0 +1,536 @@
+---
+/**
+ * Formulario de entrada: cita, presupuesto o consulta. Ver
+ * docs/adr/0002-formularios-con-apps-script.md y src/scripts/intake-form.ts.
+ *
+ * Sin JavaScript se envía como formulario normal a FormSubmit (respaldo).
+ */
+import FormField from './FormField.astro';
+import Icon from './Icon.astro';
+import { BUSINESS } from '../config/business.ts';
+import { LEGAL_PATHS } from '../config/site.ts';
+import { SECTION } from '../config/sections.ts';
+import { SERVICE_IDS } from '../config/services.ts';
+import { FORM_KINDS, MAX_LENGTH, SLOTS, isRequired } from '../lib/forms/fields.ts';
+import { INITIAL_KIND, fieldIds } from '../lib/forms/dom.ts';
+import type { Dictionary, Locale } from '../i18n/index.ts';
+
+interface Props {
+  t: Dictionary;
+  locale: Locale;
+}
+
+const { t, locale } = Astro.props;
+const f = t.form.fields;
+const describedBy = (name: Parameters<typeof fieldIds>[0], withHint = false) => {
+  const ids = fieldIds(name);
+  return withHint ? `${ids.hint} ${ids.error}` : ids.error;
+};
+const req = (name: Parameters<typeof isRequired>[1]) => isRequired(INITIAL_KIND, name);
+---
+
+<section class="section section--alt" id={SECTION.form} aria-labelledby="form-title">
+  <div class="container intake">
+    <header class="section-header">
+      <h2 id="form-title">{t.form.title}</h2>
+      <p>{t.form.subtitle}</p>
+    </header>
+
+    <div class="card intake__card">
+      <form
+        class="intake__form"
+        action={`https://formsubmit.co/${BUSINESS.email}`}
+        method="post"
+        novalidate
+        data-intake-form
+        data-locale={locale}
+        data-errors={JSON.stringify(t.form.errors)}
+        data-sending={t.form.sending}
+      >
+        <fieldset class="kinds">
+          <legend class="kinds__legend">{t.form.kindLegend}</legend>
+          <div class="kinds__options">
+            {
+              FORM_KINDS.map((kind) => (
+                <label class="kinds__option">
+                  <input type="radio" name="kind" value={kind} checked={kind === INITIAL_KIND} />
+                  <span>{t.form.kinds[kind]}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <div class="error-summary" role="alert" tabindex="-1" data-error-summary hidden>
+          <p>{t.form.errorSummary}</p>
+          <ul></ul>
+        </div>
+
+        <fieldset class="group">
+          <legend class="group__legend">{t.form.sections.contact}</legend>
+          <div class="grid">
+            <FormField name="name" label={f.name} optionalText={f.optional}>
+              <input
+                id={fieldIds('name').input}
+                name="name"
+                type="text"
+                autocomplete="name"
+                maxlength={MAX_LENGTH.name}
+                required={req('name')}
+                aria-describedby={describedBy('name')}
+              />
+            </FormField>
+            <FormField name="phone" label={f.phone} optionalText={f.optional}>
+              <input
+                id={fieldIds('phone').input}
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                inputmode="tel"
+                maxlength={MAX_LENGTH.phone}
+                required={req('phone')}
+                aria-describedby={describedBy('phone')}
+              />
+            </FormField>
+            <FormField name="email" label={f.email} optionalText={f.optional} hint={f.emailHint} class="grid__full">
+              <input
+                id={fieldIds('email').input}
+                name="email"
+                type="email"
+                autocomplete="email"
+                maxlength={MAX_LENGTH.email}
+                required={req('email')}
+                aria-describedby={describedBy('email', true)}
+              />
+            </FormField>
+          </div>
+        </fieldset>
+
+        <fieldset class="group" data-group="vehicle">
+          <legend class="group__legend">{t.form.sections.vehicle}</legend>
+          <div class="grid">
+            <FormField name="plate" label={f.plate} optionalText={f.optional}>
+              <input
+                id={fieldIds('plate').input}
+                name="plate"
+                type="text"
+                autocapitalize="characters"
+                autocomplete="off"
+                maxlength={MAX_LENGTH.plate}
+                required={req('plate')}
+                aria-describedby={describedBy('plate')}
+              />
+            </FormField>
+            <FormField name="vehicle" label={f.vehicle} optionalText={f.optional}>
+              <input
+                id={fieldIds('vehicle').input}
+                name="vehicle"
+                type="text"
+                placeholder={f.vehiclePlaceholder}
+                maxlength={MAX_LENGTH.vehicle}
+                required={req('vehicle')}
+                aria-describedby={describedBy('vehicle')}
+              />
+            </FormField>
+            <FormField name="mileage" label={f.mileage} optionalText={f.optional}>
+              <input
+                id={fieldIds('mileage').input}
+                name="mileage"
+                type="text"
+                inputmode="numeric"
+                maxlength={MAX_LENGTH.mileage + 2}
+                required={req('mileage')}
+                aria-describedby={describedBy('mileage')}
+              />
+            </FormField>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend class="group__legend">{t.form.sections.request}</legend>
+          <FormField name="services" label={f.services} optionalText={f.optional} hint={f.servicesHint} as="group">
+            <div class="choices">
+              {
+                SERVICE_IDS.map((id) => (
+                  <label class="choice">
+                    <input
+                      type="checkbox"
+                      name="services"
+                      value={id}
+                      aria-describedby={describedBy('services', true)}
+                    />
+                    <span>{t.services.items[id].title}</span>
+                  </label>
+                ))
+              }
+            </div>
+          </FormField>
+          <div class="grid">
+            <FormField name="date" label={f.date} optionalText={f.optional} hint={f.dateHint}>
+              <input
+                id={fieldIds('date').input}
+                name="date"
+                type="date"
+                required={req('date')}
+                aria-describedby={describedBy('date', true)}
+              />
+            </FormField>
+            <FormField name="slot" label={f.slot} optionalText={f.optional} as="group">
+              <div class="choices choices--inline">
+                {
+                  SLOTS.map((slot) => (
+                    <label class="choice">
+                      <input type="radio" name="slot" value={slot} aria-describedby={describedBy('slot')} />
+                      <span>{f.slots[slot]}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </FormField>
+          </div>
+          <FormField name="pickup" label="" optionalText={f.optional} class="field--check">
+            <label class="choice">
+              <input id={fieldIds('pickup').input} type="checkbox" name="pickup" value="true" />
+              <span>{f.pickup}</span>
+            </label>
+          </FormField>
+          <FormField name="message" label={f.message} optionalText={f.optional}>
+            <textarea
+              id={fieldIds('message').input}
+              name="message"
+              rows="5"
+              maxlength={MAX_LENGTH.message}
+              placeholder={f.messagePlaceholder}
+              required={req('message')}
+              aria-describedby={describedBy('message')}></textarea>
+          </FormField>
+        </fieldset>
+
+        <div class="honeypot" aria-hidden="true">
+          <label for="f-website">{f.honeypot}</label>
+          <input id="f-website" name="_honey" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <FormField name="privacy" label="" optionalText={f.optional} class="field--check">
+          <label class="choice">
+            <input
+              id={fieldIds('privacy').input}
+              type="checkbox"
+              name="privacy"
+              value="true"
+              required
+              aria-describedby={describedBy('privacy')}
+            />
+            <span>
+              {t.form.privacy.pre}{' '}
+              <a href={LEGAL_PATHS.privacy} target="_blank">{t.form.privacy.link}</a>{t.form.privacy.post}
+            </span>
+          </label>
+        </FormField>
+        <p class="basic-info">{t.form.privacy.basicInfo}</p>
+
+        <p class="form-failure" role="alert" tabindex="-1" data-form-failure hidden>
+          {t.form.failure} <a href={BUSINESS.phone.href}>{BUSINESS.phone.display}</a>.
+        </p>
+
+        <button class="btn btn--primary intake__submit" type="submit" data-submit>
+          <Icon name="arrow" size={20} />
+          <span data-submit-label>{t.form.submit}</span>
+        </button>
+      </form>
+
+      <div class="success" role="status" tabindex="-1" data-form-success hidden>
+        <span class="success__icon"><Icon name="check" size={32} /></span>
+        <h3>{t.form.successTitle}</h3>
+        <p>{t.form.successText}</p>
+        <button type="button" class="btn btn--ghost" data-form-reset>{t.form.another}</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initIntakeForm } from '../scripts/intake-form.ts';
+  initIntakeForm();
+</script>
+
+<style>
+  .intake__card {
+    max-width: 50rem;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 1rem + 2vw, 2.5rem);
+  }
+
+  .intake__form {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .kinds__legend,
+  .group__legend {
+    margin-bottom: 0.85rem;
+    padding: 0;
+    font-weight: 700;
+    color: var(--color-ink);
+    font-size: var(--text-lg);
+  }
+
+  .group[hidden] {
+    display: none;
+  }
+
+  .kinds__options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    padding: 0.35rem;
+    border-radius: 999px;
+    background: var(--color-surface-alt);
+  }
+
+  .kinds__option {
+    position: relative;
+  }
+
+  .kinds__option input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+
+  .kinds__option span {
+    display: block;
+    padding: 0.7rem 0.5rem;
+    border-radius: 999px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+
+  .kinds__option input:checked + span {
+    background: var(--color-primary);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .kinds__option input:focus-visible + span {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+  }
+
+  .grid :global(.grid__full) {
+    grid-column: 1 / -1;
+  }
+
+  .intake :global(.field) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .grid :global(.field) {
+    margin: 0;
+  }
+
+  .intake :global(.field[hidden]) {
+    display: none;
+  }
+
+  .intake :global(.field__label) {
+    padding: 0;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .intake :global(.field__optional) {
+    font-weight: 400;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+
+  .intake :global(.field__hint) {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .intake :global(.field__error) {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-error);
+  }
+
+  .intake :global(.field__error:empty) {
+    display: none;
+  }
+
+  .intake input[type='text'],
+  .intake input[type='tel'],
+  .intake input[type='email'],
+  .intake input[type='date'],
+  .intake textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #b8c3d4;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    font: inherit;
+    color: var(--color-ink);
+  }
+
+  .intake textarea {
+    resize: vertical;
+  }
+
+  .intake input:focus,
+  .intake textarea:focus {
+    outline: 3px solid rgb(29 78 216 / 0.35);
+    border-color: var(--color-primary);
+  }
+
+  .intake [aria-invalid='true'] {
+    border-color: var(--color-error) !important;
+    background: var(--color-error-soft) !important;
+  }
+
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 0.5rem;
+  }
+
+  .choices--inline {
+    grid-template-columns: 1fr;
+  }
+
+  .choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    cursor: pointer;
+  }
+
+  .choice:has(input:checked) {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+  }
+
+  .choice input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+    accent-color: var(--color-primary);
+  }
+
+  .grid + :global(.field) {
+    margin-top: 1rem;
+  }
+
+  .intake :global(.field--check .choice) {
+    border: 0;
+    padding: 0;
+    background: none;
+  }
+
+  .honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .basic-info {
+    margin: -1rem 0 0;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+  }
+
+  .error-summary,
+  .form-failure {
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-error-soft);
+    color: var(--color-error);
+    border: 1px solid #f3b8b2;
+  }
+
+  .error-summary p {
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+  }
+
+  .error-summary ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  .error-summary a {
+    color: var(--color-error);
+  }
+
+  .intake__submit {
+    justify-self: start;
+    min-width: 14rem;
+  }
+
+  .success {
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+
+  .success__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: var(--color-success-soft);
+    color: var(--color-success);
+  }
+
+  .success .btn--ghost {
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 40rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .kinds__options {
+      border-radius: var(--radius);
+      grid-template-columns: 1fr;
+    }
+
+    .intake__submit {
+      width: 100%;
+    }
+  }
+</style>

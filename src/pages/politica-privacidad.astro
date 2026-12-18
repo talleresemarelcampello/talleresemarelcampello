@@ -1,0 +1,107 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { BUSINESS, DATA_PROCESSORS } from '../config/business.ts';
+---
+
+<LegalLayout
+  title="Política de privacidad"
+  description="Cómo trata Talleres EMAR El Campello los datos personales que nos facilitas a través de la web."
+  path="/politica-privacidad.html"
+>
+<p>En esta política te explicamos cómo tratamos los datos personales que nos facilitas a través de esta web, conforme al Reglamento (UE) 2016/679 General de Protección de Datos (RGPD) y a la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).</p>
+
+<h2>1. Responsable del tratamiento</h2>
+
+<ul>
+  <li><strong>Responsable:</strong> {BUSINESS.legalName}</li>
+  <li><strong>CIF:</strong> {BUSINESS.taxId}</li>
+  <li><strong>Domicilio:</strong> {BUSINESS.address.full}</li>
+  <li><strong>Teléfono:</strong> <a href={BUSINESS.phone.href}>{BUSINESS.phone.display}</a></li>
+  <li><strong>Correo electrónico:</strong> <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></li>
+</ul>
+
+<h2>2. Qué datos tratamos</h2>
+
+<ul>
+  <li><strong>Formularios de cita, presupuesto y consulta:</strong> nombre, teléfono, correo electrónico (opcional) y los datos del vehículo y de la solicitud que nos indiques: matrícula, marca y modelo, kilómetros, servicios, día y franja preferidos, si quieres que recojamos el vehículo y el mensaje que escribas (por ejemplo, la descripción de la avería). Si nos das tu correo, te enviamos una copia de la solicitud.</li>
+  <li><strong>Contacto directo:</strong> los datos que nos facilites si nos llamas, nos escribes por correo electrónico o por WhatsApp.</li>
+  <li><strong>Datos técnicos de navegación:</strong> el proveedor de alojamiento registra datos como la dirección IP por motivos de seguridad. Nosotros no utilizamos herramientas de analítica ni de publicidad.</li>
+</ul>
+
+<p>No pidas ni nos envíes datos especialmente protegidos (salud, ideología, etc.): no los necesitamos para atender tu consulta.</p>
+
+<h2>3. Para qué usamos tus datos</h2>
+
+<ul>
+  <li>Responder a tus consultas y solicitudes de cita o presupuesto.</li>
+  <li>Contactar contigo por teléfono, correo electrónico o WhatsApp en relación con la consulta que nos has hecho.</li>
+</ul>
+
+<p>No elaboramos perfiles ni tomamos decisiones automatizadas con tus datos, y no te enviaremos comunicaciones comerciales sin tu consentimiento expreso.</p>
+
+<h2>4. Base legal</h2>
+
+<ul>
+  <li><strong>Tu consentimiento</strong> (art. 6.1.a RGPD), que das al marcar la casilla del formulario o al contactarnos por iniciativa propia. Puedes retirarlo en cualquier momento.</li>
+  <li><strong>La aplicación de medidas precontractuales a petición tuya</strong> (art. 6.1.b RGPD), cuando nos pides una cita o un presupuesto.</li>
+</ul>
+
+<p>Los campos marcados con asterisco son necesarios para poder atenderte; si no los rellenas, no podremos responder a tu consulta.</p>
+
+<h2>5. Cuánto tiempo conservamos tus datos</h2>
+
+<p>Conservamos tus datos mientras sean necesarios para atender tu consulta. Si después llegas a ser cliente del taller, los conservaremos durante la relación y los plazos que exija la ley (por ejemplo, fiscales). Una vez que no sean necesarios, los bloquearemos durante los plazos de prescripción de posibles responsabilidades y después los suprimiremos.</p>
+
+<h2>6. A quién comunicamos tus datos</h2>
+
+<p>No cedemos tus datos a terceros, salvo obligación legal. Para que la web funcione utilizamos los siguientes proveedores, que pueden acceder a tus datos solo para prestarnos su servicio:</p>
+
+<table tabindex="0">
+  <thead>
+    <tr><th>Proveedor</th><th>Para qué</th><th>Más información</th></tr>
+  </thead>
+  <tbody>
+  {
+    DATA_PROCESSORS.map((p) => (
+      <tr>
+        <td>{p.name}</td>
+        <td>{p.purpose}</td>
+        <td>
+          <a href={p.policy} target="_blank" rel="noopener">Política de privacidad</a>
+        </td>
+      </tr>
+    ))
+  }
+  </tbody>
+</table>
+
+<h2>7. Transferencias internacionales</h2>
+
+<p>Algunos de estos proveedores (GitHub, Google y FormSubmit) pueden tratar datos fuera del Espacio Económico Europeo, en particular en Estados Unidos. En esos casos, las transferencias se amparan en el Marco de Privacidad de Datos UE-EE. UU. cuando el proveedor está adherido a él, o en las cláusulas contractuales tipo aprobadas por la Comisión Europea.</p>
+
+<h2>8. Tus derechos</h2>
+
+<p>Puedes ejercer en cualquier momento tus derechos de <strong>acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad</strong>, así como <strong>retirar tu consentimiento</strong>, escribiendo a <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a> o por correo postal a {BUSINESS.address.full}, indicando qué derecho quieres ejercer. Si no podemos verificar tu identidad, te pediremos que la acredites.</p>
+
+<p>Si consideras que no hemos tratado tus datos correctamente, puedes presentar una reclamación ante la <strong>Agencia Española de Protección de Datos</strong> (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>), C/ Jorge Juan, 6, 28001 Madrid.</p>
+
+<h2>9. Menores de edad</h2>
+
+<p>Esta web no está dirigida a menores de 14 años. Si eres menor de 14 años, no nos envíes tus datos sin el consentimiento de tus padres o tutores.</p>
+
+<h2>10. Exactitud de los datos</h2>
+
+<p>Te comprometes a que los datos que nos facilites sean veraces y estén actualizados. Si nos facilitas datos de otra persona, debes haberla informado previamente y contar con su consentimiento.</p>
+
+<h2>11. Seguridad</h2>
+
+<p>Aplicamos medidas técnicas y organizativas adecuadas para proteger tus datos frente a pérdida, uso indebido o acceso no autorizado.</p>
+
+<h2>12. Cookies</h2>
+
+<p>El uso de cookies se explica en la <a href="/politica-cookies.html">política de cookies</a>.</p>
+
+<h2>13. Cambios en esta política</h2>
+
+<p>Podemos actualizar esta política para adaptarla a cambios legales o en nuestros servicios. Publicaremos siempre la versión vigente en esta página, con su fecha de actualización.</p>
+</LegalLayout>

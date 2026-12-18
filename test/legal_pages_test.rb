@@ -106,6 +106,9 @@ class LegalPagesTest < Minitest::Test
               Dir.glob(File.join(SiteHelpers::ROOT, "*.md"))
     fuentes.flat_map do |fichero|
       codigo = File.read(fichero, encoding: "UTF-8")
+      # Solo páginas de Jekyll (con front matter); no documentación como AGENTS.md.
+      next [] if fichero.end_with?(".md") && !codigo.start_with?("---")
+
       codigo.scan(/setCookie\(\s*['"]([A-Za-z0-9_]+)['"]/).flatten +
         codigo.scan(/document\.cookie\s*=\s*['"]([A-Za-z0-9_]+)=(?!;)/).flatten
     end.uniq.sort

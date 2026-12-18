@@ -448,3 +448,127 @@
         background-color: rgba(255, 105, 0, 0.2);
     }
 }
+/* ===== Pie de página con enlaces legales ===== */
+.site-footer {
+  background-color: #ffffff;
+  border-top: 1px solid #e5e5e5;
+  padding: 25px 0;
+  font-size: 0.9rem;
+}
+
+.site-footer .legal-links a {
+  color: #2c3e50;
+}
+
+.site-footer .legal-links a:hover,
+.site-footer .legal-links a:focus {
+  color: #ff6900;
+}
+
+/* ===== Banner de cookies ===== */
+#cookie-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #2c3e50;
+  color: #ffffff;
+  padding: 20px;
+  z-index: 10001; /* por encima del botón flotante de WhatsApp */
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.cookie-banner-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.cookie-banner-text {
+  flex: 1;
+  min-width: 260px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.cookie-banner-text a {
+  color: #ff6900;
+  text-decoration: underline;
+}
+
+.cookie-banner-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cookie-btn {
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: 2px solid #ff6900;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.cookie-btn-reject {
+  background: transparent;
+  color: #ff6900;
+}
+
+.cookie-btn-accept {
+  background: #ff6900;
+  color: #ffffff;
+}
+
+/* ===== Aviso cuando el mapa de Google está bloqueado ===== */
+.map-consent-placeholder {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px dashed #999999;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* ===== Casilla de privacidad del formulario ===== */
+.privacy-consent {
+  margin: 10px 0 20px;
+}
+
+.privacy-consent .form-check-label,
+.privacy-info {
+  font-size: 0.85rem;
+}
+
+.privacy-consent a,
+.privacy-info a {
+  color: #ff6900;
+  text-decoration: underline;
+}
+
+/* ===== Páginas legales ===== */
+.legal-page {
+  max-width: 900px;
+  margin: 0 auto 60px;
+}
+
+.legal-page h2 {
+  margin-top: 2rem;
+  font-size: 1.4rem;
+}
+
+.legal-page table {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.legal-page th,
+.legal-page td {
+  border: 1px solid #dddddd;
+  padding: 6px 10px;
+  vertical-align: top;
+}

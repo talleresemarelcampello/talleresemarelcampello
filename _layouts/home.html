@@ -1,56 +1,16 @@
 ---
 ---
 <!DOCTYPE html>
-<html lang="es">
+<html lang="{{ page.locale | default: site.locale | default: 'es' | slice: 0, 2 }}">
 
-  <head>
-  
-
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="{{ site.description | default: site.github.project_tagline }}">
-  <meta name="author" content="{{ site.author }}">
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
-
-  <title>{{ site.title }}</title>
-
-  <!-- Bootstrap core CSS -->
-  <link href="{{ '/assets/css/bootstrap.min.css' | relative_url }}" rel="stylesheet" />
-
-  <!-- Custom fonts for this template -->
-  <link href="{{ '/assets/css/all.min.css' | relative_url }}" rel="stylesheet" type="text/css">
-  
-    {% for font in site.data.style.web-fonts %}
-      <link href="{{ font.url }}" rel="stylesheet" type="text/css">
-    {% endfor %}
-  
-  <!-- Custom styles for this theme -->
-  <!--<link href="assets/css/agency.min.css" rel="stylesheet">-->
-  <link href="{{ '/assets/css/agency.css' | relative_url }}" rel="stylesheet" />
-  
-  <!-- Custom CSS for improved header styling -->
-  <link href="{{ '/assets/css/custom.css' | relative_url }}" rel="stylesheet" />
-
-  <!-- Page container change top padding when nav shrinks -->
-  {% if site.data.style.page-padding %}
-  <style>
-    #pagecontainer {
-      padding-top: {{ site.data.style.page-padding.padding-top }};
-    }
-    @media only screen and (max-width: 991px) {
-      #pagecontainer {
-        padding-top: {{ site.data.style.page-padding.padding-top-mobile }};
-      }
-    }
-  </style>
-  {% endif %}
-</head>
+  {% include head.html %}
 
 
   <body id="page-top">
 {% assign current_locale = page.locale | default: site.locale | default: "es" %}
 {% assign page_lang = current_locale | slice: 0, 2 %}
 {% assign sitetext = site.data.sitetext[page_lang] %}
+{% assign legal_t = site.data.legal.i18n[page_lang] | default: site.data.legal.i18n.es %}
 
 <!-- Navigation -->
 {% include nav.html %}
@@ -225,6 +185,14 @@
               </div>
             </div>
             <div class="clearfix"></div>
+            <div class="col-lg-12">
+              <div class="form-check privacy-consent">
+                <input class="form-check-input" type="checkbox" id="privacy-accept" name="privacidad" value="aceptada" required>
+                <label class="form-check-label" for="privacy-accept">
+                  {{ legal_t.acepto_pre }} <a href="{{ site.data.legal.paginas.privacidad | relative_url }}" target="_blank">{{ legal_t.acepto_link }}</a>{{ legal_t.acepto_post }}
+                </label>
+              </div>
+            </div>
             <div class="col-lg-12 text-center">
               <button class="btn btn-primary btn-xl text-uppercase" type="submit">
                 {{ sitetext.contact.submit }}
@@ -232,14 +200,17 @@
             </div>
           </div>
         </form>
+        <p class="privacy-info mt-4">
+          {{ legal_t.info_basica }} <a href="{{ site.data.legal.paginas.privacidad | relative_url }}">{{ legal_t.privacidad | downcase }}</a>.
+        </p>
       </div>
     </div>
   </div>
 </section>
 <!-- End Contact -->
 
-<!-- Floating WhatsApp Button -->
-{% include whatsapp-float.html %}
+<!-- Footer with legal links, WhatsApp button and cookie banner -->
+{% include footer.html %}
 
 {{ content }}
 

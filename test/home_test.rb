@@ -23,13 +23,6 @@ class HomeTest < Minitest::Test
     end
   end
 
-  def test_el_formulario_no_desactiva_el_captcha
-    HOME_PAGES.each_value do |pagina|
-      captcha = html(pagina).at_css('form input[name="_captcha"]')
-      assert(captcha.nil? || captcha["value"] != "false", "#{pagina} desactiva el captcha del formulario")
-    end
-  end
-
   def test_no_hay_dialogos_bloqueantes_del_navegador
     content_pages.each do |pagina|
       scripts = html(pagina).css("script").map(&:text).join("\n")

@@ -30,7 +30,9 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           range="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+          # Los nombres de ficheros del repositorio (CLAUDE.md, AGENTS.md) no cuentan como mención.
           if git log --no-merges --format='%an <%ae>%n%B' "$range" \
+             | sed -E 's/CL[A]UDE\.md//g' \
              | grep -inE 'cl[a]ude|anthr[o]pic|co-authored-by|generated with|open[a]i|chatg[p]t|copil[o]t'; then
             echo "::error::Un commit menciona una herramienta de IA (AGENTS.md). Cambia el mensaje."; exit 1
           fi

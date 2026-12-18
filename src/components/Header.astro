@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import Logo from './Logo.astro';
 import { BUSINESS } from '../config/business.ts';
 import { SECTION } from '../config/sections.ts';
 import { getDictionary, homePath, type Locale } from '../i18n/index.ts';
@@ -25,11 +26,7 @@ const links = [
 <header class="site-header" data-header>
   <div class="container site-header__inner">
     <a class="brand" href={home}>
-      <span class="brand__mark" aria-hidden="true">E</span>
-      <span class="brand__text">
-        <strong>Talleres EMAR</strong>
-        <span>El Campello · {BUSINESS.foundedYear}</span>
-      </span>
+      <Logo />
     </a>
 
     <button
@@ -94,34 +91,6 @@ const links = [
     gap: 0.6rem;
     color: var(--color-ink);
     text-decoration: none;
-  }
-
-  .brand__mark {
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 0.7rem;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-navy-800));
-    color: #fff;
-    font-weight: 800;
-    font-size: 1.25rem;
-  }
-
-  .brand__text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.1;
-  }
-
-  .brand__text strong {
-    font-size: 1.05rem;
-    letter-spacing: -0.01em;
-  }
-
-  .brand__text span {
-    font-size: 0.78rem;
-    color: var(--color-muted);
   }
 
   .menu-toggle {

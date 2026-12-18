@@ -1,0 +1,86 @@
+---
+/** Logotipo de la web: símbolo (llave sobre escudo) + nombre. */
+import { BUSINESS } from '../config/business.ts';
+
+interface Props {
+  variant?: 'dark' | 'light';
+}
+
+const { variant = 'dark' } = Astro.props;
+---
+
+<span class:list={['logo', `logo--${variant}`]}>
+  <svg class="logo__mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id={`logo-grad-${variant}`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2563eb"></stop>
+        <stop offset="1" stop-color="#0f2747"></stop>
+      </linearGradient>
+    </defs>
+    <path d="M20 2 35 7.5v11c0 9.6-6.4 16.8-15 19.5C11.4 35.3 5 28.1 5 18.5v-11L20 2Z" fill={`url(#logo-grad-${variant})`}
+    ></path>
+    <path
+      d="M25.6 12.2a5 5 0 0 0-6.4 6.2l-6.6 6.6a1.8 1.8 0 0 0 2.5 2.5l6.6-6.6a5 5 0 0 0 6.2-6.4l-2.9 2.9-2.6-.7-.7-2.6 2.9-2.9Z"
+      fill="#fff"></path>
+  </svg>
+  <span class="logo__text">
+    <span class="logo__name">Talleres <strong>EMAR</strong></span>
+    <span class="logo__tagline">El Campello · desde {BUSINESS.foundedYear}</span>
+  </span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    line-height: 1.1;
+  }
+
+  .logo__mark {
+    flex-shrink: 0;
+  }
+
+  .logo__text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo__name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .logo__name strong {
+    font-weight: 800;
+    color: var(--color-primary);
+  }
+
+  .logo__tagline {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .logo--dark .logo__name {
+    color: var(--color-ink);
+  }
+
+  .logo--dark .logo__tagline {
+    color: var(--color-muted);
+  }
+
+  .logo--light .logo__name {
+    color: #fff;
+  }
+
+  .logo--light .logo__name strong {
+    color: var(--color-sky);
+  }
+
+  .logo--light .logo__tagline {
+    color: #9fb0c8;
+  }
+</style>

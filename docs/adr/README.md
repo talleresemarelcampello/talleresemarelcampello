@@ -16,3 +16,5 @@ decisión cambia, no borres el ADR antiguo: márcalo como «Sustituido por NNNN�
 | [0007](0007-diseno-y-paleta.md) | Nuevo diseño: azul marino y azul intenso, sin naranja | Aceptado |
 | [0008](0008-estrategia-de-tests.md) | Estrategia de tests: unitarios, Apps Script, web construida y end-to-end | Aceptado |
 | [0009](0009-comparativa-y-hoja-de-ruta.md) | Comparativa con talleres medianos y grandes y hoja de ruta | Aceptado |
+
+Qué había en la web anterior y dónde está ahora: [../mapeo-web-anterior.md](../mapeo-web-anterior.md).

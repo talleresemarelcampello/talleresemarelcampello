@@ -1,0 +1,167 @@
+---
+/** Especialidades con foto y detalle (antes «Especialidades» con ventanas emergentes). */
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import mechanics from '../assets/img/mecanica.jpg';
+import electrical from '../assets/img/electricidad.jpg';
+import injection from '../assets/img/inyeccion.jpg';
+import airCon from '../assets/img/climatizacion.jpg';
+import tyres from '../assets/img/neumaticos.jpg';
+import preItv from '../assets/img/pre-itv.jpg';
+import { SECTION } from '../config/sections.ts';
+import type { Dictionary } from '../i18n/index.ts';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+const PHOTOS = { mechanics, electrical, injection, airCon, tyres, preItv };
+const ids = Object.keys(PHOTOS) as (keyof typeof PHOTOS)[];
+---
+
+<section class="section section--alt" id="especialidades" aria-labelledby="specialties-title">
+  <div class="container">
+    <header class="section-header">
+      <h2 id="specialties-title">{t.specialties.title}</h2>
+      <p>{t.specialties.subtitle}</p>
+    </header>
+    <ul class="specialties">
+      {
+        ids.map((id) => {
+          const item = t.specialties.items[id];
+          return (
+            <li class="specialty card" data-specialty={id}>
+              <div class="specialty__media">
+                <Image src={PHOTOS[id]} alt={item.alt} widths={[400, 640]} sizes="(min-width: 60rem) 22rem, 90vw" />
+                <span class="specialty__tag">{item.tagline}</span>
+              </div>
+              <div class="specialty__body">
+                <h3>{item.title}</h3>
+                <p>{item.intro}</p>
+                <ul class="specialty__points">
+                  {item.points.map((point) => (
+                    <li>
+                      <Icon name="check" size={16} />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                <a class="specialty__link" href={`#${SECTION.form}`} data-book-kind="appointment" data-book-service={id}>
+                  {t.services.book}
+                  <span class="visually-hidden">: {item.title}</span>
+                  <Icon name="arrow" size={18} />
+                </a>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .specialties {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .specialty {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .specialty:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+
+  .specialty__media {
+    position: relative;
+  }
+
+  .specialty__media :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .specialty__tag {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: rgb(10 26 51 / 0.85);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .specialty__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.5rem;
+  }
+
+  .specialty__body h3 {
+    font-size: var(--text-xl);
+  }
+
+  .specialty__body > p {
+    color: var(--color-muted);
+  }
+
+  .specialty__points {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+    flex: 1;
+  }
+
+  .specialty__points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: var(--text-sm);
+  }
+
+  .specialty__points :global(.icon) {
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+    color: var(--color-primary);
+  }
+
+  .specialty__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  @media (max-width: 64rem) {
+    .specialties {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .specialties {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

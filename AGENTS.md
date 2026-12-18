@@ -28,9 +28,9 @@ src/config/sections.ts   anclas de las secciones de la portada
 src/i18n/<idioma>.ts     TODOS los textos visibles. es.ts es la referencia
 src/i18n/locales.ts      idiomas, rutas y sugerencia de idioma (sin textos)
 src/lib/forms/           lógica del formulario: campos, validación, fechas, formato y envío (funciones puras)
-src/lib/                 cookies, SEO (schema.org) y sitemap
+src/lib/                 cookies, horario («abierto ahora»), SEO (schema.org) y sitemap
 src/scripts/             JavaScript del navegador: formulario, cookies, menú, sugerencia de idioma
-src/components/          una sección por componente (Hero, Services, IntakeForm, Contact…)
+src/components/          una sección por componente (TopBar, Hero, TrustBar, Services, Specialties, IntakeForm, Contact…)
 src/layouts/             BaseLayout (head, cabecera, pie) y LegalLayout
 src/pages/               páginas: portada, [lang]/ (otros idiomas), legales, 404, [redirect] (URLs antiguas), sitemap.xml
 src/styles/global.css    tokens de diseño (colores en :root) y estilos comunes
@@ -41,6 +41,7 @@ tests/apps-script/       Vitest: el Apps Script con dobles de los servicios de G
 tests/build/             Vitest: comprobaciones sobre la web construida (dist/)
 tests/e2e/               Playwright: navegador real, escritorio y móvil, accesibilidad con axe
 docs/adr/                decisiones de arquitectura
+docs/mapeo-web-anterior.md  qué había en la web Jekyll y dónde está ahora
 .github/workflows/ci.yml tests en cada PR y publicación al fusionar en master
 ```
 
@@ -111,6 +112,7 @@ npm run test:all       # todo lo anterior en orden
 - **Añadir un servicio** → id en `src/config/services.ts`, icono en
   `src/components/Icon.astro`, textos en `src/i18n/*.ts › services.items`, nombre en
   `apps-script/Format.gs › SERVICE_LABEL` y lista en `apps-script/Config.gs › FORM_RULES.services`.
+- **Cambiar una especialidad** (foto, detalle) → `src/components/Specialties.astro` y `src/i18n/*.ts › specialties`.
 - **Cambiar colores o tipografía** → variables de `:root` en `src/styles/global.css` (ADR 0007).
 - **Conectar el formulario al Apps Script o activar Trello** → `apps-script/README.md`.
 - **Añadir una página** → `src/pages/<nombre>.astro` con `BaseLayout`; si debe
@@ -121,8 +123,9 @@ npm run test:all       # todo lo anterior en orden
 - GitHub Pages publica lo que genera GitHub Actions (Settings › Pages › Source: GitHub Actions).
 - El reloj de los tests end-to-end está fijado al viernes 18/12/2026; las fechas de
   los tests dependen de eso.
-- Las fotos de `src/assets/img/` son provisionales (banco de imágenes). Hay que
-  sustituirlas por fotos reales del taller.
+- Las fotos de `src/assets/img/` vienen de la web anterior (banco de imágenes, baja
+  resolución). Hay que sustituirlas por fotos reales del taller.
+- «Abierto ahora» se calcula con el horario de `business.ts` y no conoce los festivos.
 
 ## Preguntas abiertas
 

@@ -19,10 +19,21 @@ muy visibles (pedir cita, llamar).
   - Azul cielo `--color-sky: #7cc4ff` para detalles sobre fondo oscuro.
   - Grises neutros para texto y fondos alternos.
 - Tipografía Inter (variable, autoalojada).
-- Estructura de la portada pensada para convertir visitas en citas: titular claro,
-  tres acciones (pedir cita, pedir presupuesto, llamar), ventajas, servicios con botón
-  «Pedir cita» que preselecciona el servicio, cómo trabajamos, quiénes somos,
-  formulario, preguntas frecuentes y contacto con mapa. WhatsApp y llamada fijos en móvil.
+- Estructura de la portada pensada para convertir visitas en citas, como en las webs
+  de las redes grandes:
+  1. Barra superior con «Abierto ahora / Cerrado» (hora de Madrid, `src/lib/opening.ts`),
+     horario, dirección y WhatsApp.
+  2. Cabecera con logotipo propio (escudo con llave, `Logo.astro`), menú, idioma,
+     teléfono y «Pedir cita».
+  3. Portada a dos columnas: titular, pedir cita, pedir presupuesto, teléfono grande y
+     estado de apertura; foto con el sello de taller autorizado AD Parts.
+  4. Franja de confianza: desde 1982, AD Parts, garantía, presupuesto antes de reparar.
+  5. Servicios (9) con «Pedir cita» que preselecciona el servicio.
+  6. Especialidades (6) con foto, detalle y «Pedir cita».
+  7. Cómo trabajamos (sección oscura), quiénes somos, formulario, preguntas
+     frecuentes, llamada a la acción (llamar/WhatsApp) y contacto con mapa.
+  8. WhatsApp fijo siempre y botón de llamada fijo en móvil.
+- El contenido de la web anterior está todo recogido: ver `docs/mapeo-web-anterior.md`.
 - Accesibilidad WCAG 2.1 AA comprobada con axe en los tests end-to-end.
 
 ## Consecuencias

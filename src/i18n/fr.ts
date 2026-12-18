@@ -26,12 +26,6 @@ export const fr: Dictionary = {
       'Mécanique, électricité, climatisation, pneus et pré-contrôle technique pour toutes les marques. Demandez un rendez-vous en ligne, nous le confirmons par téléphone.',
     primary: 'Prendre rendez-vous',
     secondary: 'Demander un devis',
-    highlights: [
-      'Plus de 40 ans d’expérience',
-      'Garage agréé AD Parts',
-      'Devis avant toute réparation',
-      'Prise en charge du véhicule selon disponibilité',
-    ],
   },
   services: {
     title: 'Nos services',
@@ -76,6 +70,77 @@ export const fr: Dictionary = {
       },
     },
   },
+  status: {
+    open: 'Ouvert maintenant',
+    closed: 'Fermé maintenant',
+    closesAt: 'Ferme à {time}',
+    opensAt: 'Ouvre {day} à {time}',
+    today: 'aujourd’hui',
+    tomorrow: 'demain',
+  },
+  trust: {
+    items: [
+      { title: 'Depuis 1982', desc: 'Plus de 40 ans au service des voitures d’El Campello.' },
+      { title: 'Garage agréé AD Parts', desc: 'Des pièces de qualité et le soutien d’un réseau national.' },
+      { title: 'Garantie sur chaque réparation', desc: 'Au minimum 3 mois ou 2 000 km, pièces et main-d’œuvre.' },
+      { title: 'Devis avant réparation', desc: 'Vous savez ce qui sera fait et combien cela coûte avant de commencer.' },
+    ],
+  },
+  specialties: {
+    title: 'Spécialités',
+    subtitle: 'Découvrez nos services automobiles spécialisés',
+    items: {
+      mechanics: {
+        title: 'Mécanique générale',
+        tagline: 'Réparation complète',
+        intro: 'Service complet de mécanique générale pour tous types de véhicules.',
+        alt: 'Mécanicien réparant un moteur',
+        points: ['Réparation de moteurs', 'Systèmes de freinage', 'Transmission et embrayage', 'Suspension et direction'],
+      },
+      electrical: {
+        title: 'Électricité automobile',
+        tagline: 'Diagnostic électronique',
+        intro: 'Spécialistes de l’électricité automobile avec des équipements de diagnostic avancés.',
+        alt: 'Mécanicien vérifiant des composants avec un outil',
+        points: ['Alternateurs et démarreurs', 'Systèmes de charge', 'Réparation de calculateurs', 'Installations électriques'],
+      },
+      injection: {
+        title: 'Injection',
+        tagline: 'Diagnostic avancé',
+        intro: 'Service spécialisé en systèmes d’injection et diagnostic électronique.',
+        alt: 'Injecteurs d’un moteur diesel',
+        points: ['Injection diesel et essence', 'Diagnostic électronique', 'Réparation d’injecteurs', 'Optimisation du moteur'],
+      },
+      airCon: {
+        title: 'Climatisation',
+        tagline: 'Climatisation auto',
+        intro: 'Service complet de climatisation pour votre véhicule.',
+        alt: 'Commandes de climatisation d’une voiture',
+        points: ['Recharge de gaz réfrigérant', 'Réparation de compresseurs', 'Nettoyage et désinfection', 'Entretien préventif'],
+      },
+      tyres: {
+        title: 'Pneus',
+        tagline: 'Montage et équilibrage',
+        intro: 'Vente, montage, équilibrage et réparation de pneus de toutes marques et dimensions.',
+        alt: 'Pneus neufs',
+        points: ['Toutes marques', 'Montage et démontage', 'Équilibrage électronique', 'Réparation de crevaisons'],
+      },
+      preItv: {
+        title: 'Pré-contrôle technique (ITV)',
+        tagline: 'Révision complète',
+        intro: 'Révision complète avant l’ITV pour que votre véhicule passe l’inspection sans problème.',
+        alt: 'Station d’inspection ITV',
+        points: ['Contrôle de l’éclairage', 'Système de freinage', 'Suspension et direction', 'Gaz d’échappement'],
+      },
+    },
+  },
+  callout: {
+    title: 'Vous préférez nous parler ?',
+    text: 'Appelez-nous ou écrivez-nous sur WhatsApp pendant les heures d’ouverture, nous vous répondrons personnellement.',
+    call: 'Appeler le garage',
+    whatsapp: 'Écrire sur WhatsApp',
+  },
+  adLogo: 'Logo AD Parts, réseau de garages agréés',
   process: {
     title: 'Notre méthode',
     subtitle: 'Sans surprises, du début à la fin',
@@ -102,11 +167,6 @@ export const fr: Dictionary = {
       'Talleres EMAR El Campello est né en 1982 comme garage familial et prend soin des véhicules d’El Campello et des environs depuis plus de 40 ans.',
       'Pour nous, nos clients passent avant tout. Nous recherchons toujours le meilleur pour eux et pour leurs véhicules, en qualité comme en prix, avec un service personnel, honnête et professionnel.',
       'Nous travaillons avec les marques les plus reconnues et des pièces de qualité. En tant que garage agréé AD Parts, nous garantissons la qualité et le professionnalisme de chaque intervention.',
-    ],
-    facts: [
-      { value: '1982', label: 'Année de création' },
-      { value: '40+', label: 'Années d’expérience' },
-      { value: '3 mois', label: 'Garantie minimale de chaque réparation (ou 2 000 km)' },
     ],
   },
   form: {

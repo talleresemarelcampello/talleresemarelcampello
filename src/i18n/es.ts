@@ -28,12 +28,6 @@ export const es = {
       'Mecánica, electricidad, climatización, neumáticos y Pre-ITV para todas las marcas. Pide cita online y te la confirmamos por teléfono.',
     primary: 'Pedir cita',
     secondary: 'Pedir presupuesto',
-    highlights: [
-      'Más de 40 años de experiencia',
-      'Taller autorizado AD Parts',
-      'Presupuesto antes de reparar',
-      'Recogida del vehículo según disponibilidad',
-    ],
   },
   services: {
     title: 'Nuestros servicios',
@@ -78,6 +72,77 @@ export const es = {
       },
     },
   },
+  status: {
+    open: 'Abierto ahora',
+    closed: 'Cerrado ahora',
+    closesAt: 'Cierra a las {time}',
+    opensAt: 'Abre {day} a las {time}',
+    today: 'hoy',
+    tomorrow: 'mañana',
+  },
+  trust: {
+    items: [
+      { title: 'Desde 1982', desc: 'Más de 40 años cuidando coches en El Campello.' },
+      { title: 'Taller autorizado AD Parts', desc: 'Recambios de calidad y respaldo de una red nacional.' },
+      { title: 'Garantía en cada reparación', desc: 'Como mínimo 3 meses o 2.000 km, piezas y mano de obra.' },
+      { title: 'Presupuesto antes de reparar', desc: 'Sabes qué se hace y cuánto cuesta antes de empezar.' },
+    ],
+  },
+  specialties: {
+    title: 'Especialidades',
+    subtitle: 'Conoce nuestros servicios especializados de automoción',
+    items: {
+      mechanics: {
+        title: 'Mecánica general',
+        tagline: 'Reparación integral',
+        intro: 'Servicio completo de mecánica general para todo tipo de vehículos.',
+        alt: 'Mecánico trabajando en la reparación de un motor',
+        points: ['Reparación de motores', 'Sistemas de frenos', 'Transmisión y embrague', 'Suspensión y dirección'],
+      },
+      electrical: {
+        title: 'Electricidad',
+        tagline: 'Diagnosis computerizada',
+        intro: 'Especialistas en electricidad del automóvil con equipos de diagnóstico avanzado.',
+        alt: 'Mecánico revisando componentes con herramienta',
+        points: ['Alternadores y motores de arranque', 'Sistemas de carga', 'Reparación de centralitas', 'Instalaciones eléctricas'],
+      },
+      injection: {
+        title: 'Inyección',
+        tagline: 'Diagnosis avanzada',
+        intro: 'Servicio especializado en sistemas de inyección y diagnosis computerizada.',
+        alt: 'Inyectores de un motor diésel',
+        points: ['Sistemas de inyección diésel y gasolina', 'Diagnosis computerizada', 'Reparación de inyectores', 'Optimización del motor'],
+      },
+      airCon: {
+        title: 'Climatización',
+        tagline: 'Aire acondicionado',
+        intro: 'Servicio completo de climatización y aire acondicionado del vehículo.',
+        alt: 'Mandos de climatización de un coche',
+        points: ['Recarga de gas refrigerante', 'Reparación de compresores', 'Limpieza y desinfección', 'Mantenimiento preventivo'],
+      },
+      tyres: {
+        title: 'Neumáticos',
+        tagline: 'Montaje y equilibrado',
+        intro: 'Venta, montaje, equilibrado y reparación de neumáticos de todas las marcas y medidas.',
+        alt: 'Neumáticos nuevos',
+        points: ['Venta de todas las marcas', 'Montaje y desmontaje', 'Equilibrado computerizado', 'Reparación de pinchazos'],
+      },
+      preItv: {
+        title: 'Pre-ITV',
+        tagline: 'Revisión completa',
+        intro: 'Revisión completa antes de la ITV para que tu vehículo pase la inspección sin problemas.',
+        alt: 'Estación de ITV',
+        points: ['Revisión de luces', 'Sistema de frenos', 'Suspensión y dirección', 'Gases de escape'],
+      },
+    },
+  },
+  callout: {
+    title: '¿Prefieres hablar con nosotros?',
+    text: 'Llámanos o escríbenos por WhatsApp en horario de taller y te atendemos personalmente.',
+    call: 'Llamar al taller',
+    whatsapp: 'Escribir por WhatsApp',
+  },
+  adLogo: 'Logotipo de AD Parts, red de talleres autorizados',
   process: {
     title: 'Cómo trabajamos',
     subtitle: 'Sin sorpresas, de principio a fin',
@@ -107,11 +172,6 @@ export const es = {
       'Talleres EMAR El Campello nació en 1982 como un taller familiar y lleva más de 40 años cuidando de los vehículos de El Campello y alrededores.',
       'Para nosotros lo más importante son nuestros clientes. Buscamos siempre lo mejor para ellos y para sus vehículos, en calidad y en precio, con un trato personal, honesto y profesional.',
       'Trabajamos con las marcas más reconocidas y con recambios de calidad. Como taller autorizado de AD Parts, garantizamos la calidad y la profesionalidad de cada servicio.',
-    ],
-    facts: [
-      { value: '1982', label: 'Año de fundación' },
-      { value: '+40', label: 'Años de experiencia' },
-      { value: '3 meses', label: 'Garantía mínima de cada reparación (o 2.000 km)' },
     ],
   },
   form: {

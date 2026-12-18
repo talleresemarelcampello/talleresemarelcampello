@@ -313,3 +313,9 @@ a:hover {
   text-underline-offset: 0.18em;
   cursor: pointer;
 }
+
+.btn--lg {
+  min-height: 3.4rem;
+  padding: 0.85rem 1.7rem;
+  font-size: 1.05rem;
+}

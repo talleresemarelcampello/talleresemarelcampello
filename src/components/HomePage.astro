@@ -2,7 +2,10 @@
 /** Portada completa en un idioma. La usan src/pages/index.astro y src/pages/[lang]/index.astro. */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from './Hero.astro';
+import TrustBar from './TrustBar.astro';
 import Services from './Services.astro';
+import Specialties from './Specialties.astro';
+import Callout from './Callout.astro';
 import Process from './Process.astro';
 import About from './About.astro';
 import IntakeForm from './IntakeForm.astro';
@@ -30,11 +33,14 @@ const alternates = Object.fromEntries(LOCALES.map((code) => [code, homePath(code
   jsonLd={autoRepairJsonLd(locale, t)}
 >
   {locale === DEFAULT_LOCALE && <LanguageSuggestion />}
-  <Hero t={t} />
+  <Hero t={t} locale={locale} />
+  <TrustBar t={t} />
   <Services t={t} />
+  <Specialties t={t} />
   <Process t={t} />
   <About t={t} />
   <IntakeForm t={t} locale={locale} />
   <Faq t={t} />
+  <Callout t={t} locale={locale} />
   <Contact t={t} />
 </BaseLayout>

@@ -1,0 +1,73 @@
+---
+/** Indicador «Abierto ahora / Cerrado». Se rellena en el navegador (la hora cambia; el HTML es estático). */
+import { HTML_LANG, type Dictionary, type Locale } from '../i18n/index.ts';
+
+interface Props {
+  t: Dictionary;
+  locale: Locale;
+  variant?: 'light' | 'dark';
+}
+
+const { t, locale, variant = 'dark' } = Astro.props;
+---
+
+<p
+  class:list={['opening', `opening--${variant}`]}
+  data-opening-status
+  data-texts={JSON.stringify(t.status)}
+  data-locale={HTML_LANG[locale]}
+  hidden
+>
+  <span class="opening__dot" aria-hidden="true"></span>
+  <strong data-status-label></strong>
+  <span data-status-detail></span>
+</p>
+
+<script>
+  import { initOpeningStatus } from '../scripts/opening-status.ts';
+  initOpeningStatus();
+</script>
+
+<style>
+  .opening {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+
+  .opening[hidden] {
+    display: none;
+  }
+
+  .opening__dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: #ef4444;
+    box-shadow: 0 0 0 3px rgb(239 68 68 / 0.25);
+  }
+
+  .opening[data-open='true'] .opening__dot {
+    background: #22c55e;
+    box-shadow: 0 0 0 3px rgb(34 197 94 / 0.25);
+  }
+
+  .opening--dark {
+    color: #dbe6f5;
+  }
+
+  .opening--dark strong {
+    color: #fff;
+  }
+
+  .opening--light {
+    color: var(--color-muted);
+  }
+
+  .opening--light strong {
+    color: var(--color-ink);
+  }
+</style>

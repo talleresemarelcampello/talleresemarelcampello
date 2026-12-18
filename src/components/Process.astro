@@ -9,7 +9,7 @@ interface Props {
 const { t } = Astro.props;
 ---
 
-<section class="section section--alt" id={SECTION.process} aria-labelledby="process-title">
+<section class="section process" id={SECTION.process} aria-labelledby="process-title">
   <div class="container">
     <header class="section-header">
       <h2 id="process-title">{t.process.title}</h2>
@@ -29,6 +29,19 @@ const { t } = Astro.props;
 </section>
 
 <style>
+  .process {
+    background: linear-gradient(160deg, var(--color-navy-900), var(--color-navy-800));
+    color: #c9d6ea;
+  }
+
+  .process :global(.section-header h2) {
+    color: #fff;
+  }
+
+  .process :global(.section-header p) {
+    color: #c9d6ea;
+  }
+
   .steps {
     counter-reset: step;
     display: grid;
@@ -43,10 +56,9 @@ const { t } = Astro.props;
     counter-increment: step;
     position: relative;
     padding: 1.75rem 1.5rem 1.5rem;
-    background: var(--color-surface);
+    background: rgb(255 255 255 / 0.05);
+    border: 1px solid rgb(255 255 255 / 0.1);
     border-radius: var(--radius);
-    border-top: 4px solid var(--color-primary);
-    box-shadow: var(--shadow-sm);
   }
 
   .step::before {
@@ -55,16 +67,17 @@ const { t } = Astro.props;
     margin-bottom: 0.75rem;
     font-size: 2rem;
     font-weight: 800;
-    color: var(--color-primary);
+    color: var(--color-sky);
     line-height: 1;
   }
 
   .step h3 {
     font-size: var(--text-lg);
+    color: #fff;
   }
 
   .step p {
-    color: var(--color-muted);
+    color: #c9d6ea;
     margin: 0;
   }
 </style>

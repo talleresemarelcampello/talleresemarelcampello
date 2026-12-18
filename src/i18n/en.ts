@@ -26,12 +26,6 @@ export const en: Dictionary = {
       'Mechanics, electrics, air conditioning, tyres and pre-MOT checks for every make. Book online and we will confirm by phone.',
     primary: 'Book an appointment',
     secondary: 'Request a quote',
-    highlights: [
-      'Over 40 years of experience',
-      'Authorised AD Parts garage',
-      'Quote before any repair',
-      'Vehicle pick-up subject to availability',
-    ],
   },
   services: {
     title: 'Our services',
@@ -76,6 +70,77 @@ export const en: Dictionary = {
       },
     },
   },
+  status: {
+    open: 'Open now',
+    closed: 'Closed now',
+    closesAt: 'Closes at {time}',
+    opensAt: 'Opens {day} at {time}',
+    today: 'today',
+    tomorrow: 'tomorrow',
+  },
+  trust: {
+    items: [
+      { title: 'Since 1982', desc: 'Over 40 years looking after cars in El Campello.' },
+      { title: 'Authorised AD Parts garage', desc: 'Quality parts and the backing of a national network.' },
+      { title: 'Guarantee on every repair', desc: 'At least 3 months or 2,000 km, parts and labour.' },
+      { title: 'Quote before any repair', desc: 'You know what will be done and what it costs before we start.' },
+    ],
+  },
+  specialties: {
+    title: 'Specialties',
+    subtitle: 'Discover our specialised automotive services',
+    items: {
+      mechanics: {
+        title: 'General mechanics',
+        tagline: 'Comprehensive repair',
+        intro: 'Complete general mechanics service for all types of vehicles.',
+        alt: 'Mechanic repairing an engine',
+        points: ['Engine repair', 'Brake systems', 'Transmission and clutch', 'Suspension and steering'],
+      },
+      electrical: {
+        title: 'Auto electrics',
+        tagline: 'Computer diagnostics',
+        intro: 'Auto electrics specialists with advanced diagnostic equipment.',
+        alt: 'Mechanic checking components with a tool',
+        points: ['Alternators and starter motors', 'Charging systems', 'ECU repair', 'Electrical installations'],
+      },
+      injection: {
+        title: 'Injection',
+        tagline: 'Advanced diagnostics',
+        intro: 'Specialised service for injection systems and computer diagnostics.',
+        alt: 'Diesel engine injectors',
+        points: ['Diesel and petrol injection systems', 'Computer diagnostics', 'Injector repair', 'Engine optimisation'],
+      },
+      airCon: {
+        title: 'Air conditioning',
+        tagline: 'Car A/C',
+        intro: 'Complete air conditioning service for your vehicle.',
+        alt: 'Car climate control panel',
+        points: ['Refrigerant gas recharge', 'Compressor repair', 'Cleaning and disinfection', 'Preventive maintenance'],
+      },
+      tyres: {
+        title: 'Tyres',
+        tagline: 'Fitting and balancing',
+        intro: 'Sale, fitting, balancing and repair of tyres of all brands and sizes.',
+        alt: 'New tyres',
+        points: ['All brands available', 'Fitting and removal', 'Computer balancing', 'Puncture repair'],
+      },
+      preItv: {
+        title: 'Pre-ITV (MOT) check',
+        tagline: 'Full inspection',
+        intro: 'Full check before the ITV so your vehicle passes the inspection without problems.',
+        alt: 'ITV inspection station',
+        points: ['Lights check', 'Brake system', 'Suspension and steering', 'Exhaust emissions'],
+      },
+    },
+  },
+  callout: {
+    title: 'Would you rather talk to us?',
+    text: 'Call us or send us a WhatsApp during opening hours and we will help you personally.',
+    call: 'Call the garage',
+    whatsapp: 'Message on WhatsApp',
+  },
+  adLogo: 'AD Parts logo, network of authorised garages',
   process: {
     title: 'How we work',
     subtitle: 'No surprises, from start to finish',
@@ -96,11 +161,6 @@ export const en: Dictionary = {
       'Talleres EMAR El Campello opened in 1982 as a family garage and has been looking after vehicles in El Campello and the surrounding area for more than 40 years.',
       'Our customers come first. We always look for the best for them and their vehicles, in quality and in price, with a personal, honest and professional service.',
       'We work with the best-known brands and quality parts. As an authorised AD Parts garage, we guarantee quality and professionalism in every job.',
-    ],
-    facts: [
-      { value: '1982', label: 'Year founded' },
-      { value: '40+', label: 'Years of experience' },
-      { value: '3 months', label: 'Minimum guarantee on every repair (or 2,000 km)' },
     ],
   },
   form: {

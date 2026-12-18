@@ -26,12 +26,6 @@ export const ca: Dictionary = {
       'Mecànica, electricitat, climatització, pneumàtics i Pre-ITV per a totes les marques. Demana cita en línia i te la confirmem per telèfon.',
     primary: 'Demanar cita',
     secondary: 'Demanar pressupost',
-    highlights: [
-      'Més de 40 anys d’experiència',
-      'Taller autoritzat AD Parts',
-      'Pressupost abans de reparar',
-      'Recollida del vehicle segons disponibilitat',
-    ],
   },
   services: {
     title: 'Els nostres serveis',
@@ -76,6 +70,77 @@ export const ca: Dictionary = {
       },
     },
   },
+  status: {
+    open: 'Obert ara',
+    closed: 'Tancat ara',
+    closesAt: 'Tanca a les {time}',
+    opensAt: 'Obri {day} a les {time}',
+    today: 'hui',
+    tomorrow: 'demà',
+  },
+  trust: {
+    items: [
+      { title: 'Des de 1982', desc: 'Més de 40 anys cuidant cotxes al Campello.' },
+      { title: 'Taller autoritzat AD Parts', desc: 'Recanvis de qualitat i el suport d’una xarxa nacional.' },
+      { title: 'Garantia en cada reparació', desc: 'Com a mínim 3 mesos o 2.000 km, peces i mà d’obra.' },
+      { title: 'Pressupost abans de reparar', desc: 'Saps què es fa i quant costa abans de començar.' },
+    ],
+  },
+  specialties: {
+    title: 'Especialitats',
+    subtitle: 'Coneix els nostres serveis especialitzats d’automoció',
+    items: {
+      mechanics: {
+        title: 'Mecànica general',
+        tagline: 'Reparació integral',
+        intro: 'Servei complet de mecànica general per a tota mena de vehicles.',
+        alt: 'Mecànic reparant un motor',
+        points: ['Reparació de motors', 'Sistemes de frens', 'Transmissió i embragatge', 'Suspensió i direcció'],
+      },
+      electrical: {
+        title: 'Electricitat',
+        tagline: 'Diagnosi per ordinador',
+        intro: 'Especialistes en electricitat de l’automòbil amb equips de diagnòstic avançat.',
+        alt: 'Mecànic revisant components amb una eina',
+        points: ['Alternadors i motors d’arrancada', 'Sistemes de càrrega', 'Reparació de centraletes', 'Instal·lacions elèctriques'],
+      },
+      injection: {
+        title: 'Injecció',
+        tagline: 'Diagnosi avançada',
+        intro: 'Servei especialitzat en sistemes d’injecció i diagnosi per ordinador.',
+        alt: 'Injectors d’un motor dièsel',
+        points: ['Sistemes d’injecció dièsel i gasolina', 'Diagnosi per ordinador', 'Reparació d’injectors', 'Optimització del motor'],
+      },
+      airCon: {
+        title: 'Climatització',
+        tagline: 'Aire condicionat',
+        intro: 'Servei complet de climatització i aire condicionat del vehicle.',
+        alt: 'Comandaments de climatització d’un cotxe',
+        points: ['Recàrrega de gas refrigerant', 'Reparació de compressors', 'Neteja i desinfecció', 'Manteniment preventiu'],
+      },
+      tyres: {
+        title: 'Pneumàtics',
+        tagline: 'Muntatge i equilibratge',
+        intro: 'Venda, muntatge, equilibratge i reparació de pneumàtics de totes les marques i mesures.',
+        alt: 'Pneumàtics nous',
+        points: ['Venda de totes les marques', 'Muntatge i desmuntatge', 'Equilibratge per ordinador', 'Reparació de punxades'],
+      },
+      preItv: {
+        title: 'Pre-ITV',
+        tagline: 'Revisió completa',
+        intro: 'Revisió completa abans de la ITV perquè el teu vehicle passe la inspecció sense problemes.',
+        alt: 'Estació d’ITV',
+        points: ['Revisió de llums', 'Sistema de frens', 'Suspensió i direcció', 'Gasos d’escapament'],
+      },
+    },
+  },
+  callout: {
+    title: 'Prefereixes parlar amb nosaltres?',
+    text: 'Telefona’ns o escriu-nos per WhatsApp en horari de taller i t’atendrem personalment.',
+    call: 'Telefonar al taller',
+    whatsapp: 'Escriure per WhatsApp',
+  },
+  adLogo: 'Logotip d’AD Parts, xarxa de tallers autoritzats',
   process: {
     title: 'Com treballem',
     subtitle: 'Sense sorpreses, de principi a fi',
@@ -96,11 +161,6 @@ export const ca: Dictionary = {
       'Talleres EMAR El Campello va nàixer el 1982 com un taller familiar i fa més de 40 anys que cuida els vehicles del Campello i els voltants.',
       'Per a nosaltres el més important són els nostres clients. Busquem sempre el millor per a ells i per als seus vehicles, en qualitat i en preu, amb un tracte personal, honest i professional.',
       'Treballem amb les marques més reconegudes i amb recanvis de qualitat. Com a taller autoritzat d’AD Parts, garantim la qualitat i la professionalitat de cada servei.',
-    ],
-    facts: [
-      { value: '1982', label: 'Any de fundació' },
-      { value: '+40', label: 'Anys d’experiència' },
-      { value: '3 mesos', label: 'Garantia mínima de cada reparació (o 2.000 km)' },
     ],
   },
   form: {

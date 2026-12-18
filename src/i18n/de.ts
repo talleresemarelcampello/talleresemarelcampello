@@ -26,12 +26,6 @@ export const de: Dictionary = {
       'Mechanik, Elektrik, Klimaanlage, Reifen und Pre-ITV für alle Marken. Fragen Sie online einen Termin an – wir bestätigen ihn telefonisch.',
     primary: 'Termin anfragen',
     secondary: 'Kostenvoranschlag',
-    highlights: [
-      'Über 40 Jahre Erfahrung',
-      'Autorisierte AD-Parts-Werkstatt',
-      'Kostenvoranschlag vor jeder Reparatur',
-      'Fahrzeugabholung je nach Verfügbarkeit',
-    ],
   },
   services: {
     title: 'Unsere Leistungen',
@@ -76,6 +70,77 @@ export const de: Dictionary = {
       },
     },
   },
+  status: {
+    open: 'Jetzt geöffnet',
+    closed: 'Jetzt geschlossen',
+    closesAt: 'Schließt um {time}',
+    opensAt: 'Öffnet {day} um {time}',
+    today: 'heute',
+    tomorrow: 'morgen',
+  },
+  trust: {
+    items: [
+      { title: 'Seit 1982', desc: 'Über 40 Jahre Erfahrung mit Autos in El Campello.' },
+      { title: 'Autorisierte AD-Parts-Werkstatt', desc: 'Qualitätsteile und der Rückhalt eines landesweiten Netzes.' },
+      { title: 'Garantie auf jede Reparatur', desc: 'Mindestens 3 Monate oder 2.000 km, Teile und Arbeitszeit.' },
+      { title: 'Kostenvoranschlag vorab', desc: 'Sie wissen vor Beginn, was gemacht wird und was es kostet.' },
+    ],
+  },
+  specialties: {
+    title: 'Fachbereiche',
+    subtitle: 'Entdecken Sie unsere spezialisierten Kfz-Leistungen',
+    items: {
+      mechanics: {
+        title: 'Allgemeine Mechanik',
+        tagline: 'Umfassende Reparatur',
+        intro: 'Kompletter Mechanik-Service für alle Fahrzeugtypen.',
+        alt: 'Mechaniker repariert einen Motor',
+        points: ['Motorreparatur', 'Bremssysteme', 'Getriebe und Kupplung', 'Fahrwerk und Lenkung'],
+      },
+      electrical: {
+        title: 'Kfz-Elektrik',
+        tagline: 'Computerdiagnose',
+        intro: 'Spezialisten für Kfz-Elektrik mit moderner Diagnosetechnik.',
+        alt: 'Mechaniker prüft Bauteile mit Werkzeug',
+        points: ['Lichtmaschinen und Anlasser', 'Ladesysteme', 'Steuergeräte-Reparatur', 'Elektrische Installationen'],
+      },
+      injection: {
+        title: 'Einspritzung',
+        tagline: 'Erweiterte Diagnose',
+        intro: 'Spezialisierter Service für Einspritzsysteme und Computerdiagnose.',
+        alt: 'Einspritzdüsen eines Dieselmotors',
+        points: ['Diesel- und Benzineinspritzung', 'Computerdiagnose', 'Reparatur von Einspritzdüsen', 'Motoroptimierung'],
+      },
+      airCon: {
+        title: 'Klimaanlage',
+        tagline: 'Kfz-Klimaanlage',
+        intro: 'Kompletter Klimaanlagen-Service für Ihr Fahrzeug.',
+        alt: 'Klimabedienteil eines Autos',
+        points: ['Kältemittel-Befüllung', 'Kompressor-Reparatur', 'Reinigung und Desinfektion', 'Vorbeugende Wartung'],
+      },
+      tyres: {
+        title: 'Reifen',
+        tagline: 'Montage und Auswuchten',
+        intro: 'Verkauf, Montage, Auswuchten und Reparatur von Reifen aller Marken und Größen.',
+        alt: 'Neue Reifen',
+        points: ['Alle Marken', 'Montage und Demontage', 'Computer-Auswuchten', 'Pannenreparatur'],
+      },
+      preItv: {
+        title: 'Pre-ITV (TÜV-Vorabprüfung)',
+        tagline: 'Komplette Prüfung',
+        intro: 'Komplette Prüfung vor der ITV, damit Ihr Fahrzeug problemlos besteht.',
+        alt: 'ITV-Prüfstation',
+        points: ['Lichtprüfung', 'Bremssystem', 'Fahrwerk und Lenkung', 'Abgase'],
+      },
+    },
+  },
+  callout: {
+    title: 'Möchten Sie lieber mit uns sprechen?',
+    text: 'Rufen Sie uns an oder schreiben Sie per WhatsApp während der Öffnungszeiten – wir kümmern uns persönlich.',
+    call: 'Werkstatt anrufen',
+    whatsapp: 'Per WhatsApp schreiben',
+  },
+  adLogo: 'AD-Parts-Logo, Netz autorisierter Werkstätten',
   process: {
     title: 'So arbeiten wir',
     subtitle: 'Keine Überraschungen, von Anfang bis Ende',
@@ -102,11 +167,6 @@ export const de: Dictionary = {
       'Talleres EMAR El Campello wurde 1982 als Familienwerkstatt gegründet und kümmert sich seit über 40 Jahren um die Fahrzeuge in El Campello und Umgebung.',
       'Für uns stehen unsere Kunden an erster Stelle. Wir suchen immer das Beste für sie und ihre Fahrzeuge, in Qualität und Preis, mit persönlichem, ehrlichem und professionellem Service.',
       'Wir arbeiten mit den bekanntesten Marken und Qualitätsteilen. Als autorisierte AD-Parts-Werkstatt garantieren wir Qualität und Professionalität bei jedem Auftrag.',
-    ],
-    facts: [
-      { value: '1982', label: 'Gründungsjahr' },
-      { value: '40+', label: 'Jahre Erfahrung' },
-      { value: '3 Monate', label: 'Mindestgarantie auf jede Reparatur (oder 2.000 km)' },
     ],
   },
   form: {

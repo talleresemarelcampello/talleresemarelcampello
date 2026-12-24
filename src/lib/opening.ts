@@ -3,12 +3,18 @@
  * de src/config/business.ts y la hora de Madrid. No conoce los festivos.
  */
 
-export interface OpeningHours {
+export interface OpeningRange {
+  opens: string;
+  closes: string;
+}
+
+/** Grupos de días con el mismo horario. */
+export type OpeningHours = readonly {
   /** Días de apertura: 1 = lunes … 7 = domingo. */
   days: readonly number[];
   /** Tramos de cada día, en orden, con horas "HH:MM". */
-  ranges: readonly { opens: string; closes: string }[];
-}
+  ranges: readonly OpeningRange[];
+}[];
 
 /** Hora de pared en el taller. */
 export interface WallClock {
@@ -52,15 +58,19 @@ export function wallClock(date: Date, timeZone = 'Europe/Madrid'): WallClock {
   };
 }
 
+/** Tramos de apertura de un día de la semana; vacío si está cerrado. */
+export function rangesFor(weekday: number, hours: OpeningHours): readonly OpeningRange[] {
+  return hours.find((group) => group.days.includes(weekday))?.ranges ?? [];
+}
+
 export function openingStatus(clock: WallClock, hours: OpeningHours): OpeningStatus {
-  if (hours.days.includes(clock.weekday)) {
-    const current = hours.ranges.find((r) => clock.minutes >= toMinutes(r.opens) && clock.minutes < toMinutes(r.closes));
-    if (current) return { open: true, closesAt: current.closes };
-  }
+  const current = rangesFor(clock.weekday, hours).find(
+    (r) => clock.minutes >= toMinutes(r.opens) && clock.minutes < toMinutes(r.closes),
+  );
+  if (current) return { open: true, closesAt: current.closes };
   for (let daysAhead = 0; daysAhead <= 7; daysAhead++) {
     const weekday = ((clock.weekday - 1 + daysAhead) % 7) + 1;
-    if (!hours.days.includes(weekday)) continue;
-    const next = hours.ranges.find((r) => daysAhead > 0 || toMinutes(r.opens) > clock.minutes);
+    const next = rangesFor(weekday, hours).find((r) => daysAhead > 0 || toMinutes(r.opens) > clock.minutes);
     if (next) return { open: false, opensAt: next.opens, daysAhead, weekday };
   }
   throw new Error('El horario no tiene ningún día de apertura');
@@ -73,7 +83,7 @@ export function weekdayName(weekday: number, locale: string): string {
   return new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' }).format(date);
 }
 
-/** Textos para mostrar: «Abierto ahora» + «Cierra a las 14:00». */
+/** Textos para mostrar: «Abierto ahora» + «Cierra a las 13:30». */
 export function describeStatus(
   status: OpeningStatus,
   texts: StatusTexts,

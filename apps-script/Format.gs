@@ -17,7 +17,7 @@ const SERVICE_LABEL = {
   pickup: 'Recogida de vehículos',
 };
 
-const SLOT_LABEL = { morning: 'Mañana (8:00–14:00)', afternoon: 'Tarde (16:00–20:00)' };
+const SLOT_LABEL = { morning: 'Mañana (8:30–13:30)', afternoon: 'Tarde (16:00–19:15)' };
 
 const LANG_LABEL = { es: 'Español', en: 'English', de: 'Deutsch', fr: 'Français', ca: 'Valencià' };
 
@@ -25,23 +25,23 @@ const LANG_LABEL = { es: 'Español', en: 'English', de: 'Deutsch', fr: 'Françai
 const ACK = {
   es: {
     subject: 'Hemos recibido tu solicitud · Talleres EMAR El Campello',
-    body: 'Hola, {name}:\n\nGracias por escribirnos. Hemos recibido tu solicitud y te llamaremos lo antes posible en horario de taller (lunes a viernes, 8:00–14:00 y 16:00–20:00) para confirmarla. La cita no está confirmada hasta que hablemos contigo.\n\nSi es urgente, llámanos al 965 630 331.\n\nTalleres EMAR El Campello',
+    body: 'Hola, {name}:\n\nGracias por escribirnos. Hemos recibido tu solicitud y te llamaremos lo antes posible en horario de taller (lunes a jueves, 8:30–13:30 y 16:00–19:15; viernes, 8:00–15:00) para confirmarla. La cita no está confirmada hasta que hablemos contigo.\n\nSi es urgente, llámanos al 965 630 331.\n\nTalleres EMAR El Campello',
   },
   en: {
     subject: 'We have received your request · Talleres EMAR El Campello',
-    body: 'Hello {name},\n\nThank you for contacting us. We have received your request and will call you as soon as possible during opening hours (Monday to Friday, 8:00–14:00 and 16:00–20:00) to confirm it. Your appointment is not confirmed until we have spoken to you.\n\nIf it is urgent, call us on +34 965 630 331.\n\nTalleres EMAR El Campello',
+    body: 'Hello {name},\n\nThank you for contacting us. We have received your request and will call you as soon as possible during opening hours (Monday to Thursday, 8:30–13:30 and 16:00–19:15; Friday, 8:00–15:00) to confirm it. Your appointment is not confirmed until we have spoken to you.\n\nIf it is urgent, call us on +34 965 630 331.\n\nTalleres EMAR El Campello',
   },
   de: {
     subject: 'Wir haben Ihre Anfrage erhalten · Talleres EMAR El Campello',
-    body: 'Hallo {name},\n\nvielen Dank für Ihre Nachricht. Wir haben Ihre Anfrage erhalten und rufen Sie so bald wie möglich während der Öffnungszeiten (Montag bis Freitag, 8:00–14:00 und 16:00–20:00) an, um sie zu bestätigen. Der Termin ist erst bestätigt, wenn wir mit Ihnen gesprochen haben.\n\nIn dringenden Fällen erreichen Sie uns unter +34 965 630 331.\n\nTalleres EMAR El Campello',
+    body: 'Hallo {name},\n\nvielen Dank für Ihre Nachricht. Wir haben Ihre Anfrage erhalten und rufen Sie so bald wie möglich während der Öffnungszeiten (Montag bis Donnerstag, 8:30–13:30 und 16:00–19:15; Freitag, 8:00–15:00) an, um sie zu bestätigen. Der Termin ist erst bestätigt, wenn wir mit Ihnen gesprochen haben.\n\nIn dringenden Fällen erreichen Sie uns unter +34 965 630 331.\n\nTalleres EMAR El Campello',
   },
   fr: {
     subject: 'Nous avons bien reçu votre demande · Talleres EMAR El Campello',
-    body: 'Bonjour {name},\n\nMerci de nous avoir écrit. Nous avons bien reçu votre demande et nous vous appellerons dès que possible pendant les heures d’ouverture (du lundi au vendredi, 8:00–14:00 et 16:00–20:00) pour la confirmer. Le rendez-vous n’est confirmé qu’après notre appel.\n\nEn cas d’urgence, appelez-nous au +34 965 630 331.\n\nTalleres EMAR El Campello',
+    body: 'Bonjour {name},\n\nMerci de nous avoir écrit. Nous avons bien reçu votre demande et nous vous appellerons dès que possible pendant les heures d’ouverture (du lundi au jeudi, 8:30–13:30 et 16:00–19:15 ; le vendredi, 8:00–15:00) pour la confirmer. Le rendez-vous n’est confirmé qu’après notre appel.\n\nEn cas d’urgence, appelez-nous au +34 965 630 331.\n\nTalleres EMAR El Campello',
   },
   ca: {
     subject: 'Hem rebut la teua sol·licitud · Talleres EMAR El Campello',
-    body: 'Hola, {name}:\n\nGràcies per escriure’ns. Hem rebut la teua sol·licitud i et telefonarem al més prompte possible en horari de taller (de dilluns a divendres, 8:00–14:00 i 16:00–20:00) per a confirmar-la. La cita no està confirmada fins que parlem amb tu.\n\nSi és urgent, telefona’ns al 965 630 331.\n\nTalleres EMAR El Campello',
+    body: 'Hola, {name}:\n\nGràcies per escriure’ns. Hem rebut la teua sol·licitud i et telefonarem al més prompte possible en horari de taller (de dilluns a dijous, 8:30–13:30 i 16:00–19:15; divendres, 8:00–15:00) per a confirmar-la. La cita no està confirmada fins que parlem amb tu.\n\nSi és urgent, telefona’ns al 965 630 331.\n\nTalleres EMAR El Campello',
   },
 };
 

@@ -6,7 +6,7 @@
  */
 
 /** Versión del script. Súbela en cada cambio (la CI lo comprueba). */
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 
 /** Reglas de los formularios. Deben coincidir con src/lib/forms/fields.ts (hay un test). */
 const FORM_RULES = {
@@ -19,6 +19,8 @@ const FORM_RULES = {
   maxLength: { name: 100, phone: 20, email: 254, plate: 12, vehicle: 100, mileage: 7, message: 2000 },
   services: ['maintenance', 'mechanics', 'electrical', 'injection', 'airCon', 'preItv', 'diagnosis', 'tyres', 'pickup'],
   slots: ['morning', 'afternoon'],
+  /** Franjas en las que el taller cierra, por día de la semana (5 = viernes). */
+  closedSlots: { 5: ['afternoon'] },
   langs: ['es', 'en', 'de', 'fr', 'ca'],
   /** Milisegundos mínimos entre abrir y enviar el formulario (antispam). */
   minElapsedMs: 3000,

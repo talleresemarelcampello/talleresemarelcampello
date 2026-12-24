@@ -129,6 +129,16 @@ describe('validateSubmission', () => {
     });
   });
 
+  it('los viernes solo admite la mañana', () => {
+    const friday = '2027-01-08';
+    expect(validateSubmission(appointment({ date: friday, slot: 'morning' }), TODAY).ok).toBe(true);
+    expect(validateSubmission(appointment({ date: friday, slot: 'afternoon' }), TODAY)).toEqual({
+      ok: false,
+      errors: { slot: 'closedSlot' },
+    });
+    expect(validateSubmission(appointment({ date: '2027-01-07', slot: 'afternoon' }), TODAY).ok).toBe(true);
+  });
+
   it('el correo es opcional, pero si se escribe debe ser válido', () => {
     expect(validateSubmission(appointment({ email: '' }), TODAY).ok).toBe(true);
     expect(validateSubmission(appointment({ email: 'ana@' }), TODAY)).toEqual({

@@ -55,6 +55,9 @@ function validateSubmission_(data, today) {
       errors.date = 'date';
     } else if (submission.date <= today) {
       errors.date = 'tooSoon';
+    } else {
+      const weekday = new Date(submission.date + 'T00:00:00Z').getUTCDay();
+      if ((FORM_RULES.closedSlots[weekday] || []).indexOf(submission.slot) >= 0) errors.slot = 'closedSlot';
     }
   }
   return { ok: Object.keys(errors).length === 0, errors: errors, submission: submission };

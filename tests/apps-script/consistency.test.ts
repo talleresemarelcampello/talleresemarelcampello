@@ -5,6 +5,7 @@ import { FORMS } from '../../src/config/site.ts';
 import { es } from '../../src/i18n/es.ts';
 import { LOCALES } from '../../src/i18n/locales.ts';
 import { FORM_KINDS, MAX_LENGTH, REQUIRED_FIELDS, SLOTS } from '../../src/lib/forms/fields.ts';
+import { isSlotOpen } from '../../src/lib/forms/validation.ts';
 import { loadAppsScript } from './load.ts';
 
 const gs = loadAppsScript();
@@ -20,6 +21,13 @@ describe('Apps Script y web usan las mismas reglas', () => {
     expect(rules.slots).toEqual([...SLOTS]);
     expect(rules.langs).toEqual([...LOCALES]);
     expect(rules.minElapsedMs).toBe(FORMS.minFillSeconds * 1000);
+  });
+
+  it('franjas cerradas de lunes a viernes', () => {
+    for (const weekday of [1, 2, 3, 4, 5]) {
+      const closed = SLOTS.filter((slot) => !isSlotOpen(slot, weekday));
+      expect(plain(gs.FORM_RULES.closedSlots)[weekday] ?? []).toEqual(closed);
+    }
   });
 
   it('los nombres de servicio del correo son los de la web en castellano', () => {

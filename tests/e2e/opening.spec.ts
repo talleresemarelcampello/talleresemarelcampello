@@ -9,7 +9,7 @@ test('en horario: «Abierto ahora» y hora de cierre', async ({ page }) => {
   await page.goto('/');
   await expect(status(page)).toHaveAttribute('data-open', 'true');
   await expect(status(page)).toContainText('Abierto ahora');
-  await expect(status(page)).toContainText('Cierra a las 14:00');
+  await expect(status(page)).toContainText('Cierra a las 15:00');
 });
 
 test('fin de semana: «Cerrado» y cuándo abre, en el idioma de la página', async ({ page }) => {
@@ -17,7 +17,7 @@ test('fin de semana: «Cerrado» y cuándo abre, en el idioma de la página', as
   await page.goto('/en/');
   await expect(status(page)).toHaveAttribute('data-open', 'false');
   await expect(status(page)).toContainText('Closed now');
-  await expect(status(page)).toContainText('Opens Monday at 08:00');
+  await expect(status(page)).toContainText('Opens Monday at 08:30');
 });
 
 test('las especialidades muestran su detalle y preparan la cita', async ({ page }) => {

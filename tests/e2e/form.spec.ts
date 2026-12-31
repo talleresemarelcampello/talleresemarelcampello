@@ -30,7 +30,7 @@ async function fillAppointment(page: Page) {
   await form.getByLabel('Marca y modelo').fill('Seat León');
   await form.getByLabel('Climatización').check();
   await form.getByLabel('Día preferido').fill('2026-12-21');
-  await form.getByLabel('Mañana (8:00–14:00)').check();
+  await form.getByLabel('Mañana (8:30–13:30)').check();
   await form.getByLabel(/Quiero que recojáis el coche/).check();
   await form.getByLabel(/He leído y acepto/).check();
 }
@@ -93,7 +93,7 @@ test('pedir cita: envía la solicitud completa y muestra la confirmación', asyn
     Teléfono: '600123456',
     Servicios: 'Climatización',
     'Día preferido': '21/12/2026',
-    Franja: 'Mañana (8:00–14:00)',
+    Franja: 'Mañana (8:30–13:30)',
     'Recogida del vehículo': 'Sí',
     'Idioma del cliente': 'Español',
   });

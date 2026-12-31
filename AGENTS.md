@@ -108,7 +108,8 @@ npm run test:all       # todo lo anterior en orden
 
 - **Cambiar un texto** → `src/i18n/<idioma>.ts`, en los cinco.
 - **Cambiar teléfono, horario o dirección** → `src/config/business.ts` (y el texto del
-  horario en `src/i18n/*.ts › contact.hoursText` y `form.fields.slots`).
+  horario en `src/i18n/*.ts › contact.hoursText`, `form.fields.slots`, `form.fields.dateHint`
+  y `form.errors.closedSlot`, y en `apps-script/Format.gs › ACK` y `Config.gs › closedSlots`).
 - **Añadir un servicio** → id en `src/config/services.ts`, icono en
   `src/components/Icon.astro`, textos en `src/i18n/*.ts › services.items`, nombre en
   `apps-script/Format.gs › SERVICE_LABEL` y lista en `apps-script/Config.gs › FORM_RULES.services`.

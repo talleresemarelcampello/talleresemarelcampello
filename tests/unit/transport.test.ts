@@ -59,7 +59,7 @@ describe('FormSubmit (respaldo)', () => {
       _replyto: 'ana@example.com',
       _template: 'table',
       Servicios: 'Servicio rápido, Climatización',
-      Franja: 'Tarde (16:00–20:00)',
+      Franja: 'Tarde (16:00–19:15)',
       'Recogida del vehículo': 'Sí',
       'Idioma del cliente': 'Français',
     });

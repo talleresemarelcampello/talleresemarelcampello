@@ -16,7 +16,7 @@ describe('Apps Script: recepción de solicitudes', () => {
     expect(toWorkshop.replyTo).toBe('ana@example.com');
     expect(toWorkshop.body).toContain('Servicios: Servicio rápido, Neumáticos');
     expect(toWorkshop.body).toContain('Recogida del vehículo: Sí');
-    expect(toWorkshop.body).toContain('Franja: Mañana (8:00–14:00)');
+    expect(toWorkshop.body).toContain('Franja: Mañana (8:30–13:30)');
   });
 
   it('manda el acuse al cliente en su idioma', () => {
@@ -64,6 +64,14 @@ describe('Apps Script: recepción de solicitudes', () => {
     const result = post(validAppointment({ phone: '12', privacy: false, services: [] }), fake);
     expect(result.ok).toBe(false);
     expect(result.errors).toEqual({ phone: 'phone', privacy: 'required', services: 'required' });
+    expect(fake.mails).toHaveLength(0);
+  });
+
+  it('rechaza una cita el viernes por la tarde', () => {
+    const fake = fakeDeps();
+    const result = post(validAppointment({ date: '2027-01-08', slot: 'afternoon' }), fake);
+    expect(result).toMatchObject({ ok: false, errors: { slot: 'closedSlot' } });
+    expect(post(validAppointment({ date: '2027-01-08', slot: 'morning' }), fakeDeps()).ok).toBe(true);
     expect(fake.mails).toHaveLength(0);
   });
 

@@ -6,6 +6,7 @@ import { BUSINESS } from '../../config/business.ts';
 import { FORMS } from '../../config/site.ts';
 import type { ServiceId } from '../../config/services.ts';
 import { DEFAULT_LOCALE, isLocale, type Locale } from '../../i18n/locales.ts';
+import { rangesFor } from '../opening.ts';
 import { addDays, daysBetween, isoWeekday, parseIsoDate } from './dates.ts';
 import {
   ALLOWED_SERVICES,
@@ -28,6 +29,7 @@ export type ErrorCode =
   | 'mileage'
   | 'date'
   | 'closedDay'
+  | 'closedSlot'
   | 'tooSoon'
   | 'tooFar'
   | 'tooLong'
@@ -112,9 +114,13 @@ export function checkAppointmentDate(date: string, today: string): ErrorCode | n
   if (parseIsoDate(date) === null) return 'date';
   if (daysBetween(today, date) < 1) return 'tooSoon';
   if (date > addDays(today, FORMS.maxDaysAhead)) return 'tooFar';
-  const openDays: readonly number[] = BUSINESS.openingHours.days;
-  if (!openDays.includes(isoWeekday(date))) return 'closedDay';
+  if (rangesFor(isoWeekday(date), BUSINESS.openingHours).length === 0) return 'closedDay';
   return null;
+}
+
+/** ¿Abre el taller en esa franja ese día de la semana? (Los viernes no hay tarde.) */
+export function isSlotOpen(slot: Slot, weekday: number): boolean {
+  return rangesFor(weekday, BUSINESS.openingHours).some((r) => (r.opens < '12:00' ? 'morning' : 'afternoon') === slot);
 }
 
 function servicesFrom(value: unknown): ServiceId[] {
@@ -173,6 +179,7 @@ export function validateSubmission(raw: RawSubmission, today: string): Validatio
   if (!errors.date && submission.date !== '') {
     const dateError = checkAppointmentDate(submission.date, today);
     if (dateError) errors.date = dateError;
+    else if (submission.slot && !isSlotOpen(submission.slot, isoWeekday(submission.date))) errors.slot = 'closedSlot';
   }
 
   return Object.keys(errors).length > 0 ? { ok: false, errors } : { ok: true, submission };

@@ -13,8 +13,9 @@ describe('datos estructurados', () => {
     expect(repair.telephone).toBe(BUSINESS.phone.e164);
     expect(repair.address.postalCode).toBe('03560');
     expect(repair.openingHoursSpecification).toEqual([
-      expect.objectContaining({ opens: '08:00', closes: '14:00', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] }),
-      expect.objectContaining({ opens: '16:00', closes: '20:00' }),
+      expect.objectContaining({ opens: '08:30', closes: '13:30', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'] }),
+      expect.objectContaining({ opens: '16:00', closes: '19:15', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'] }),
+      expect.objectContaining({ opens: '08:00', closes: '15:00', dayOfWeek: ['Friday'] }),
     ]);
   });
 

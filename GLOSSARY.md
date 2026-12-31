@@ -10,7 +10,7 @@ El código usa identificadores en inglés; esta tabla da la equivalencia.
 | **Presupuesto** | `quote` | Solicitud de precio de una reparación. Pide vehículo, servicios y descripción; los km son opcionales. |
 | **Consulta** | `enquiry` | Pregunta general. Solo nombre, teléfono y mensaje. |
 | **Tipo de solicitud** | `FormKind` | Cita, presupuesto o consulta. |
-| **Franja** | `slot` (`morning`, `afternoon`) | Mañana (8:00–14:00) o tarde (16:00–20:00). |
+| **Franja** | `slot` (`morning`, `afternoon`) | Mañana (8:30–13:30) o tarde (16:00–19:15). Los viernes solo hay mañana, hasta las 15:00. |
 | **Día preferido** | `date` | Día que pide el cliente, de lunes a viernes, desde mañana hasta 90 días. Formato `AAAA-MM-DD`. |
 | **Recogida del vehículo** | `pickup` | El taller recoge y devuelve el coche en casa o el trabajo, según disponibilidad. |
 | **Matrícula** | `plate` | Se guarda en mayúsculas y sin espacios ni guiones (`1234ABC`). |

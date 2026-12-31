@@ -30,14 +30,17 @@ export const BUSINESS = {
    */
   commercialRegistry:
     'Registro Mercantil de Alicante, Tomo 4084, Folio 28, Sección 8.ª, Hoja A-157738, Inscripción 1.ª',
-  /** Horario de apertura. Días: 1 = lunes … 7 = domingo (ISO 8601). */
-  openingHours: {
-    days: [1, 2, 3, 4, 5],
-    ranges: [
-      { opens: '08:00', closes: '14:00' },
-      { opens: '16:00', closes: '20:00' },
-    ],
-  },
+  /** Horario de apertura, por grupos de días. Días: 1 = lunes … 7 = domingo (ISO 8601). */
+  openingHours: [
+    {
+      days: [1, 2, 3, 4],
+      ranges: [
+        { opens: '08:30', closes: '13:30' },
+        { opens: '16:00', closes: '19:15' },
+      ],
+    },
+    { days: [5], ranges: [{ opens: '08:00', closes: '15:00' }] },
+  ],
 } as const;
 
 /** Fecha de la última revisión de los textos legales. */

@@ -29,12 +29,14 @@ export function autoRepairJsonLd(locale: Locale, t: Dictionary): Record<string, 
           addressRegion: BUSINESS.address.province,
           addressCountry: BUSINESS.address.country,
         },
-        openingHoursSpecification: BUSINESS.openingHours.ranges.map((range) => ({
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: BUSINESS.openingHours.days.map((day) => DAY_NAMES[day - 1]),
-          opens: range.opens,
-          closes: range.closes,
-        })),
+        openingHoursSpecification: BUSINESS.openingHours.flatMap(({ days, ranges }) =>
+          ranges.map((range) => ({
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: days.map((day) => DAY_NAMES[day - 1]),
+            opens: range.opens,
+            closes: range.closes,
+          })),
+        ),
         areaServed: 'El Campello',
       },
       {

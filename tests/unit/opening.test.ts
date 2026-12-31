@@ -15,20 +15,23 @@ describe('hora del taller', () => {
 
 describe('abierto o cerrado', () => {
   it.each([
-    [at(1, 8), { open: true, closesAt: '14:00' }],
-    [at(3, 13, 59), { open: true, closesAt: '14:00' }],
-    [at(3, 14), { open: false, opensAt: '16:00', daysAhead: 0, weekday: 3 }],
-    [at(5, 19, 30), { open: true, closesAt: '20:00' }],
-    [at(5, 20), { open: false, opensAt: '08:00', daysAhead: 3, weekday: 1 }],
-    [at(6, 11), { open: false, opensAt: '08:00', daysAhead: 2, weekday: 1 }],
-    [at(2, 7, 45), { open: false, opensAt: '08:00', daysAhead: 0, weekday: 2 }],
-    [at(2, 21), { open: false, opensAt: '08:00', daysAhead: 1, weekday: 3 }],
+    [at(1, 8, 30), { open: true, closesAt: '13:30' }],
+    [at(3, 13, 29), { open: true, closesAt: '13:30' }],
+    [at(3, 13, 30), { open: false, opensAt: '16:00', daysAhead: 0, weekday: 3 }],
+    [at(4, 19, 14), { open: true, closesAt: '19:15' }],
+    [at(4, 19, 15), { open: false, opensAt: '08:00', daysAhead: 1, weekday: 5 }],
+    [at(5, 8), { open: true, closesAt: '15:00' }],
+    [at(5, 14, 59), { open: true, closesAt: '15:00' }],
+    [at(5, 15), { open: false, opensAt: '08:30', daysAhead: 3, weekday: 1 }],
+    [at(6, 11), { open: false, opensAt: '08:30', daysAhead: 2, weekday: 1 }],
+    [at(2, 8, 15), { open: false, opensAt: '08:30', daysAhead: 0, weekday: 2 }],
+    [at(2, 21), { open: false, opensAt: '08:30', daysAhead: 1, weekday: 3 }],
   ])('%j → %j', (clock, expected) => {
     expect(openingStatus(clock, HOURS)).toEqual(expected);
   });
 
   it('falla si el horario no tiene días', () => {
-    expect(() => openingStatus(at(1, 9), { days: [], ranges: HOURS.ranges })).toThrow();
+    expect(() => openingStatus(at(1, 9), [])).toThrow();
   });
 });
 
